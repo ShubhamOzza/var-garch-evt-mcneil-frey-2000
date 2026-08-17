@@ -1,0 +1,80 @@
+==========================================================================
+Equity Portfolio Risk: VaR and Expected Shortfall Backtester
+==========================================================================
+[data] SYNTHETIC DEMO MODE: generating simulated prices. This is NOT real market data.
+[data] price panel: 2609 days x 12 assets (2015-01-02 to 2025-01-01)
+[portfolio] 12 assets, quarterly rebalancing, equal target weights
+[harness] day 1/2108 (2016-12-05) elapsed 0.1s
+[harness] day 251/2108 (2017-11-20) elapsed 22.6s
+[harness] day 501/2108 (2018-11-05) elapsed 47.0s
+[harness] day 751/2108 (2019-10-21) elapsed 67.0s
+[harness] day 1001/2108 (2020-10-05) elapsed 88.5s
+[harness] day 1251/2108 (2021-09-20) elapsed 109.8s
+[harness] day 1501/2108 (2022-09-05) elapsed 129.7s
+[harness] day 1751/2108 (2023-08-21) elapsed 148.1s
+[harness] day 2001/2108 (2024-08-05) elapsed 168.4s
+[harness] produced 2108 one-day-ahead forecasts per model
+
+[backtests] exceedance and coverage summary (99% level):
+   model  confidence  n_days  exceedances  expected_exceedances  exceedance_rate  target_rate  kupiec_LR  kupiec_pvalue  christoffersen_LR  christoffersen_pvalue basel_zone_last_250d  mean_VaR  mean_ES
+      HS        0.99    2108           35                  21.1          0.01660         0.01     7.7447        0.00539             9.3002                0.00229                green  0.035514 0.043844
+  Normal        0.99    2108           44                  21.1          0.02087         0.01    19.1688        0.00001             9.5856                0.00196               yellow  0.033904 0.038965
+StudentT        0.99    2108           34                  21.1          0.01613         0.01     6.7466        0.00939             9.7339                0.00181                green  0.037773 0.050413
+    EWMA        0.99    2108           35                  21.1          0.01660         0.01     7.7447        0.00539             2.2242                0.13586               yellow  0.031640 0.036371
+    MC_t        0.99    2108           35                  21.1          0.01660         0.01     7.7447        0.00539             9.3002                0.00229                green  0.037777 0.050391
+
+[backtests] Basel traffic-light windows at 99%:
+   model  alpha  window_days  n_windows  green_windows  yellow_windows  red_windows
+      HS   0.99          250       1859           1153             353          353
+  Normal   0.99          250       1859            957             584          318
+StudentT   0.99          250       1859           1158             592          109
+    EWMA   0.99          250       1859           1161             698            0
+    MC_t   0.99          250       1859           1144             568          147
+
+[stress] scenario table:
+                    scenario  market_shock  vol_multiplier  df_override  portfolio_beta  instantaneous_loss  stressed_VaR_975  stressed_ES_975  stressed_VaR_99  stressed_ES_99
+     Black_Monday_1987_style        -0.204             6.0          3.0           0.268              0.0547            0.0485           0.0777           0.0699          0.1087
+        Lehman_Oct2008_style        -0.092             5.0          3.0           0.268              0.0247            0.0441           0.0708           0.0636          0.0991
+      Flash_Crash_2010_style        -0.060             3.0          4.0           0.268              0.0161            0.0362           0.0528           0.0494          0.0696
+     US_Downgrade_2011_style        -0.066             3.5          4.0           0.268              0.0177            0.0392           0.0572           0.0535          0.0753
+China_Devaluation_2015_style        -0.040             2.5          5.0           0.268              0.0107            0.0334           0.0464           0.0442          0.0591
+   Volmageddon_Feb2018_style        -0.041             3.0          4.0           0.268              0.0110            0.0362           0.0528           0.0494          0.0696
+       Covid_March2020_style        -0.120             6.0          3.0           0.268              0.0322            0.0485           0.0777           0.0699          0.1087
+       Rate_Shock_2022_style        -0.035             2.0          6.0           0.268              0.0094            0.0298           0.0402           0.0387          0.0502
+
+[crisis] failure analysis (2022-01-03 to 2022-03-04):
+   model  crisis_days  crisis_exceedances  crisis_rate  calm_days  calm_exceedances  calm_rate  rate_ratio_crisis_vs_calm
+      HS           45                   6       0.1333       2063                29     0.0141                       9.49
+  Normal           45                   8       0.1778       2063                36     0.0175                      10.19
+StudentT           45                   6       0.1333       2063                28     0.0136                       9.82
+    EWMA           45                   2       0.0444       2063                33     0.0160                       2.78
+    MC_t           45                   6       0.1333       2063                29     0.0141                       9.49
+[crisis] Discussion: during a March-2020-style regime, volatility spikes several-fold, correlations converge towards one and the return distribution becomes markedly fat-tailed. Static models (normal and plain historical simulation on a long window) react too slowly, so their 99% exceedance rate jumps far above the 1% target, while adaptive (EWMA) and fat-tailed (Student-t) models degrade more gracefully. This is precisely the pattern the Basel traffic-light framework is designed to catch.
+
+[sensitivity] running window-length and lambda studies ...
+         configuration  n_oos  exceedances  exceedance_rate  target_rate  kupiec_pvalue    parameter                        value
+         HS_window_250   1858           35          0.01884         0.01        0.00065       window                          250
+         HS_window_500   1858           31          0.01668         0.01        0.00823       window                          500
+         HS_window_750   1858           32          0.01722         0.01        0.00455       window                          750
+       EWMA_lambda_0.9   1858           31          0.01668         0.01        0.00823       lambda                          0.9
+      EWMA_lambda_0.94   1858           25          0.01346         0.01        0.15504       lambda                         0.94
+      EWMA_lambda_0.97   1858           22          0.01184         0.01        0.43840       lambda                         0.97
+      EWMA_lambda_0.99   1858           23          0.01238         0.01        0.32037       lambda                         0.99
+StudentT_nu_MLE_fitted   1858           30          0.01615         0.01        0.01449 df_estimator MLE (blended, capped [3,60])
+   StudentT_nu_fixed_5   1858           29          0.01561         0.01        0.02475 df_estimator                   fixed nu=5
+
+[validation] automated correctness checks:
+                                                check  passed                            detail
+                 ES >= VaR (all models, levels, days)    True     minimum (ES - VaR) = 0.00e+00
+                              VaR and ES non-negative    True          minimum value = 0.00e+00
+Portfolio return identity (sum of w_i r_i, tol 1e-12)    True max absolute deviation = 0.00e+00
+                           All p-values within [0, 1]    True          range = [0.0000, 0.9766]
+          Covariance positive definite (final window)    True         min eigenvalue = 9.29e-06
+    99% exceedance rates below 10% catastrophic bound    True         worst model rate = 0.0209
+
+[plots] rendering figures ...
+
+[done] all outputs written to C:\Users\ozash\OneDrive\Desktop\Projects\Quant_Master_Projects_I1_to_I5\03_Portfolio_VaR_Expected_Shortfall\outputs
+[done] total runtime 205.4s
+[done] NOTE: results are based on SYNTHETIC DEMO DATA and are an illustration of the methodology, not market evidence.
+EXIT:0

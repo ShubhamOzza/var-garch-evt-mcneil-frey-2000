@@ -1,0 +1,10 @@
+configuration,n_oos,exceedances,exceedance_rate,target_rate,kupiec_pvalue,parameter,value
+HS_window_250,1858,35,0.01884,0.01,0.00065,window,250
+HS_window_500,1858,31,0.01668,0.01,0.00823,window,500
+HS_window_750,1858,32,0.01722,0.01,0.00455,window,750
+EWMA_lambda_0.9,1858,31,0.01668,0.01,0.00823,lambda,0.9
+EWMA_lambda_0.94,1858,25,0.01346,0.01,0.15504,lambda,0.94
+EWMA_lambda_0.97,1858,22,0.01184,0.01,0.4384,lambda,0.97
+EWMA_lambda_0.99,1858,23,0.01238,0.01,0.32037,lambda,0.99
+StudentT_nu_MLE_fitted,1858,30,0.01615,0.01,0.01449,df_estimator,"MLE (blended, capped [3,60])"
+StudentT_nu_fixed_5,1858,29,0.01561,0.01,0.02475,df_estimator,fixed nu=5

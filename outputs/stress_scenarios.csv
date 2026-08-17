@@ -1,0 +1,9 @@
+scenario,market_shock,vol_multiplier,df_override,portfolio_beta,instantaneous_loss,stressed_VaR_975,stressed_ES_975,stressed_VaR_99,stressed_ES_99
+Black_Monday_1987_style,-0.204,6.0,3.0,0.268,0.0547,0.0485,0.0777,0.0699,0.1087
+Lehman_Oct2008_style,-0.092,5.0,3.0,0.268,0.0247,0.0441,0.0708,0.0636,0.0991
+Flash_Crash_2010_style,-0.06,3.0,4.0,0.268,0.0161,0.0362,0.0528,0.0494,0.0696
+US_Downgrade_2011_style,-0.066,3.5,4.0,0.268,0.0177,0.0392,0.0572,0.0535,0.0753
+China_Devaluation_2015_style,-0.04,2.5,5.0,0.268,0.0107,0.0334,0.0464,0.0442,0.0591
+Volmageddon_Feb2018_style,-0.041,3.0,4.0,0.268,0.011,0.0362,0.0528,0.0494,0.0696
+Covid_March2020_style,-0.12,6.0,3.0,0.268,0.0322,0.0485,0.0777,0.0699,0.1087
+Rate_Shock_2022_style,-0.035,2.0,6.0,0.268,0.0094,0.0298,0.0402,0.0387,0.0502

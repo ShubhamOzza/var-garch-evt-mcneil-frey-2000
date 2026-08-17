@@ -1,0 +1,6 @@
+model,alpha,window_days,n_windows,green_windows,yellow_windows,red_windows
+HS,0.99,250,1859,1153,353,353
+Normal,0.99,250,1859,957,584,318
+StudentT,0.99,250,1859,1158,592,109
+EWMA,0.99,250,1859,1161,698,0
+MC_t,0.99,250,1859,1144,568,147
