@@ -30,7 +30,7 @@ One small pattern is reported, not adjusted: on the S&P 500 the conditional norm
 ## Beyond the paper
 
 - **Independence test (Christoffersen 1998).** The unconditional EVT method's violations cluster (p < 0.01 on both series); the conditional methods' don't.
-- **Out of sample, Jul 1993 – Sep 2026 (S&P 500) and Jun 1996 – Sep 2026 ($/£).** Conditional EVT remains the only method that passes at every level on the S&P 500, though only just at 99.5% (p = 0.05). Conditional normal fails at 99% and 99.5% on both series.
+- **Out of sample, Jul 1993 – Sep 2026 (S&P 500) and Jun 1996 – Sep 2026 ($/£).** Conditional EVT remains the only method that passes at every level on the S&P 500, though only just at 99.5% (p = 0.052). Conditional normal fails at 99% and 99.5% on both series.
 
 ![Rolling violation rates](figures/extension_rates.png)
 
