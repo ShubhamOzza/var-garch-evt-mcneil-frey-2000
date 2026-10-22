@@ -1,7 +1,0 @@
-check,passed,detail
-"ES >= VaR (all models, levels, days)",True,minimum (ES - VaR) = 0.00e+00
-VaR and ES non-negative,True,minimum value = 0.00e+00
-"Portfolio return identity (sum of w_i r_i, tol 1e-12)",True,max absolute deviation = 0.00e+00
-"All p-values within [0, 1]",True,"range = [0.0000, 0.9766]"
-Covariance positive definite (final window),True,min eigenvalue = 9.29e-06
-99% exceedance rates below 10% catastrophic bound,True,worst model rate = 0.0209

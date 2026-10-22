@@ -1,90 +1,55 @@
-# Equity Portfolio Risk: VaR and Expected Shortfall (Project I-3)
+# GARCH + EVT Value-at-Risk: replicating McNeil & Frey (2000)
 
-A complete, reproducible pipeline for one-day-ahead Value at Risk (VaR) and
-Expected Shortfall (ES) estimation and regulatory-style backtesting of a
-quarterly rebalanced equity portfolio.
+A replication of Alexander McNeil and Rüdiger Frey, *Estimation of Tail-Related Risk Measures for Heteroscedastic Financial Time Series: An Extreme Value Approach* (Journal of Empirical Finance, 2000). Their method forecasts tomorrow's Value-at-Risk in two steps:
+1. An AR(1)-GARCH(1,1) model filters out changing volatility.
+2. A generalised Pareto distribution is fitted to the tail of what's left.
 
-## Quick start
+The notebook re-runs the paper's daily backtest and then extends it to 2026: [`McNeil_Frey_2000_Replication.ipynb`](McNeil_Frey_2000_Replication.ipynb).
+
+## What was replicated
+
+The backtest in the paper's Table 2 compares four methods at the 95%, 99% and 99.5% levels:
+- conditional EVT (the paper's method),
+- conditional normal,
+- conditional t,
+- unconditional EVT.
+
+Each is refitted every day on the previous 1,000 losses. Two of the paper's five series have free data for the same dates: the S&P 500 (Jan 1960 – Jun 1993) and the dollar-sterling rate (Jan 1980 – May 1996).
+
+| Check | Result |
+|---|---|
+| Test-set lengths | 7,427 vs the paper's 7,414 (S&P 500); 3,282 vs 3,274 ($/£, once US holidays are filled as the paper's data evidently did) |
+| Accept/reject verdict at 5% | same as the paper in 23 of 24 cells; the exception is 49 vs 50 violations, right on the 5% line |
+| Violation counts | all 24 within 2 binomial standard deviations of the paper's, 19 within 1 |
+| Main finding | conditional EVT never rejected; conditional normal rejected at 99% and 99.5% on both series |
+
+One small pattern is reported, not adjusted: on the S&P 500 the conditional normal and t models give slightly fewer violations than the paper's. Re-running every daily fit from a cold start changed nothing.
+
+![October 1987](figures/crash_1987.png)
+
+## Beyond the paper
+
+- **Independence test (Christoffersen 1998).** The unconditional EVT method's violations cluster (p < 0.01 on both series); the conditional methods' don't.
+- **Out of sample, Jul 1993 – Sep 2026 (S&P 500) and Jun 1996 – Sep 2026 ($/£).** Conditional EVT remains the only method that passes at every level on the S&P 500, though only just at 99.5% (p = 0.05). Conditional normal fails at 99% and 99.5% on both series.
+
+![Rolling violation rates](figures/extension_rates.png)
+
+## Data
+
+- S&P 500 daily closes, Yahoo Finance (`^GSPC`), 1960–2026, cached in `data/sp500_daily.csv`
+- US dollars per pound, FRED series DEXUSUK, cached in `data/dexusuk.csv`
+- The daily backtest output (about 26,000 days, four models each) is cached in `data/backtest_*.csv`. Delete these files to refit from scratch, which takes about 25 minutes.
+
+The paper's DAX, BMW and gold series aren't included: no free daily data covers its dates.
+
+## Running it
 
 ```bash
 pip install -r requirements.txt
-
-# Offline synthetic demonstration (no internet needed, ~3 minutes):
-python Equity_Portfolio_VaR_Expected_Shortfall_Backtester.py --mode demo
-
-# Real data from Yahoo Finance (2015 to 2025 by default):
-python Equity_Portfolio_VaR_Expected_Shortfall_Backtester.py --mode yfinance
-
-# Your own adjusted-price CSV:
-python Equity_Portfolio_VaR_Expected_Shortfall_Backtester.py \
-    --mode csv --csv my_prices.csv
+jupyter notebook McNeil_Frey_2000_Replication.ipynb
 ```
 
-Useful flags: `--window 500` (estimation window), `--mc-draws 100000`
-(Monte Carlo draws per day; reduce to 10000 for a fast smoke test),
-`--lambda 0.94` (EWMA decay), `--tickers ...`, `--start`, `--end`.
+## References
 
-If the yfinance download fails (no network, package missing), the script
-automatically falls back to the clearly labelled synthetic demo mode so the
-full pipeline still runs end to end.
-
-## File map
-
-| File | Purpose |
-|---|---|
-| `Equity_Portfolio_VaR_Expected_Shortfall_Backtester.py` | Main engine: data ingestion (demo/CSV/yfinance), quarterly rebalanced portfolio, rolling 500-day out-of-sample harness, 5 models (Historical Simulation, Normal, Student-t, EWMA 0.94, Monte Carlo multivariate t with 100k draws), VaR/ES at 95%, 97.5%, 99%, Kupiec and Christoffersen tests, Basel traffic light over 250-day windows, 8 stress scenarios, sensitivity analysis, automated validation checks, 7 figures, summary CSVs. |
-| `Word_Document_Content.md` | Academic report content: abstract, methodology, application, interpretation, validation, limitations, conclusion. |
-| `LinkedIn_Project_Portfolio_Entry.md` | Portfolio-ready title, description, skills list, media recommendations. |
-| `Plain_English_Project_Notes.md` | Non-technical explanation and interview-ready talking points. |
-| `README.md` | This file. |
-| `requirements.txt` | Python dependencies. |
-| `outputs/oos_forecasts.csv` | Daily out-of-sample VaR/ES per model and level, realized returns/losses, fitted degrees of freedom. |
-| `outputs/backtest_summary.csv` | Exceedance counts, rates, Kupiec and Christoffersen statistics and p-values, Basel zone, mean VaR/ES per model and level. |
-| `outputs/traffic_light_250d.csv` | Daily Basel zone per model over rolling 250-day windows. |
-| `outputs/traffic_light_250d_summary.csv` | Count of green/yellow/red windows per model. |
-| `outputs/stress_scenarios.csv` | Instantaneous loss and stressed 97.5%/99% VaR and ES for 8 scenarios. |
-| `outputs/crisis_failure_analysis.csv` | Crisis vs calm exceedance rates per model (fat-tail regime failure). |
-| `outputs/sensitivity_analysis.csv` | Window-length (250/500/750), EWMA lambda (0.90 to 0.99), and Student-t degrees-of-freedom (MLE-fitted vs fixed nu=5) sensitivity. |
-| `outputs/validation_checks.csv` | Automated correctness gates; all must pass. |
-| `outputs/figures/fig1` to `fig7` | Prices, VaR/ES risk charts, ES minus VaR margin, traffic light, tail calibration, degrees-of-freedom stability, exceedance clustering. |
-| `outputs/demo_run_log.txt` | Console log of the full synthetic demo run. |
-
-## CSV input schema (for `--mode csv`)
-
-One date column plus 10 to 20 numeric adjusted-price columns:
-
-```
-date,AAPL,MSFT,GOOGL,...
-2015-01-02,27.85,42.14,26.32,...
-2015-01-05,27.01,41.74,26.11,...
-```
-
-The date column may be named `date`, `Date`, or simply be the first column.
-Missing values are forward-filled; non-trading days should be absent.
-
-## Methodology notes
-
-* **Sign convention:** losses are positive; VaR and ES are positive loss
-  magnitudes, and ES >= VaR is enforced and verified on every day.
-* **Out-of-sample integrity:** each forecast uses only the trailing 500
-  trading days; Historical Simulation reprices the current weights on the
-  window (hypothetical portfolio convention).
-* **Portfolio rule:** equal target weights, rebalanced on the first trading
-  day of each quarter, buy-and-hold drift between rebalances. The return
-  identity (portfolio return equals the weight-times-return sum) is checked
-  to machine precision.
-* **Degrees of freedom:** maximum likelihood on the portfolio return series
-  (the specification's required estimator for the Monte Carlo model),
-  blended with a fast method-of-moments cross-check across individual
-  assets, clipped to [3, 60], tracked as a stability diagnostic. A
-  sensitivity comparison against a fixed nu = 5 is reported separately.
-* **Validation gates:** ES >= VaR, non-negative risk figures, portfolio
-  return identity, p-values in [0, 1], positive-definite covariance,
-  non-degenerate exceedance rates. The script raises an error if any fail.
-
-## Important disclaimer
-
-The `--mode demo` outputs are generated from a **synthetic** data process
-with known properties. They are included so the full pipeline can be run and
-verified offline, and they must never be cited as evidence about real
-markets. Use `--mode csv` or `--mode yfinance` for real-data analysis.
+- McNeil, A. and Frey, R. (2000). Estimation of tail-related risk measures for heteroscedastic financial time series: an extreme value approach. *Journal of Empirical Finance*, 7(3–4), 271–300.
+- Christoffersen, P. (1998). Evaluating interval forecasts. *International Economic Review*, 39(4), 841–862.
