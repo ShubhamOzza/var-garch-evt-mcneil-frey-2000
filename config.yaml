@@ -1,0 +1,83 @@
+# Every setting of the replication. Committed on its own before any new result was computed.
+# Table 2 and the one-day extension were already run in October 2026 (see HISTORY.md, entry 1), so
+# their tolerance rule below is registered after seeing them. Everything else is registered blind.
+
+paper:
+  citation: "McNeil, A. J. and Frey, R. (2000). Estimation of tail-related risk measures for heteroscedastic financial time series: an extreme value approach. Journal of Empirical Finance 7, 271-300."
+  url: "https://www.wu.ac.at/fileadmin/wu/d/i/statmath/Publications/Publications_Frey/Journal_Papers/evt-garch.pdf"
+
+data:
+  sp500:
+    label: "S&P 500"
+    source: "Yahoo Finance ^GSPC daily close"
+    ticker: "^GSPC"
+    download_start: "1959-12-01"
+    download_end: "2026-10-01"
+  gbp:
+    label: "$/£"
+    source: "FRED DEXUSUK, US dollars per pound, noon buying rates"
+    fred_id: "DEXUSUK"
+    holidays: ffill          # FRED leaves US holidays blank; carried forward so every weekday has a value
+  loss_scale: 100            # losses are -100 * log return, in percent
+
+replication:                 # the paper's test periods (Section 3, p.11)
+  sp500: {start: "1960-01-01", end: "1993-06-30"}
+  gbp: {start: "1980-01-01", end: "1996-05-31"}
+
+extension:                   # same method, years after the paper; 1,000 days of history before each start
+  sp500: {history_from: "1989-07-01", start: "1993-07-01", end: "2026-09-30"}
+  gbp: {history_from: "1992-06-01", start: "1996-06-01", end: "2026-09-30"}
+
+method:
+  window: 1000               # n, Section 3 p.11
+  k: 100                     # tail points, Section 2.3 and p.12
+  quantiles: [0.95, 0.99, 0.995]
+  garch: {mean: AR1_no_constant, p: 1, q: 1, likelihood: normal}   # equations (4)-(5), PML
+  t_model: {likelihood: studentt}                                   # conditional t benchmark
+  warm_start: true           # each day's fit starts from the previous day's parameters
+  n_jobs: 8                  # days are split into blocks run in parallel; each block starts cold
+
+table1:
+  crash_date: "1987-10-19"
+  crash_position: 563        # index of the crash inside the 1,000 day window, measured from Figure 1
+  sensitivity_offsets: [-10, -5, 0, 5, 10]
+
+simulation:                  # Section 2.3
+  n: 1000
+  n_samples: 1000
+  df: 4
+  q: 0.99
+  k_grid: [10, 20, 30, 40, 50, 60, 70, 80, 90, 100, 120, 140, 160, 180, 200, 230, 260, 300]
+  seed: 20001
+
+expected_shortfall:          # Section 4.3
+  models: [cevt, cnorm]
+  bootstrap_reps: 10000
+  seed: 20004
+
+multiday:                    # Section 5
+  horizons: [5, 10]
+  quantiles: [0.95, 0.99]
+  n_paths: 1000
+  second_k: 100              # second GPD at the 101st order statistic of the simulated sums
+  seed: 20005
+
+christoffersen_q: 0.99
+
+tolerance:
+  table1_se_multiple: 2.0          # xi and beta within 2 of the paper's standard errors
+  table1_threshold_rel: 0.05       # threshold z(k+1) within 5%
+  table3_abs: 0.005                # printed to two decimals
+  count_sd_multiple: 2.0           # violation counts, rescaled to the paper's test length, within 2 binomial sd
+  alpha: 0.05                      # reject when p <= alpha, as in the paper
+  normal_es_alpha: 0.01            # "much less than 0.01"
+  sim_gpd_argmin_range: [50, 150]
+  sim_gpd_robust_rel: 0.25         # GPD MSE for k in [60, 300] within 25% of its minimum
+  sim_hill_blowup_rel: 0.50        # Hill MSE at k >= 160 at least 50% above its minimum
+
+claims:                            # the paper's findings, tested on each period
+  c1: "Conditional EVT is not rejected in any Table 2 cell"
+  c2: "Conditional normal is rejected at 0.99 and 0.995 on both series"
+  c3: "Normal expected shortfall residuals are rejected with p < 0.01 in every cell"
+  c4: "GPD expected shortfall residuals have a higher p-value than normal ones in every cell"
+  c5: "Monte Carlo h-day VaR is closer to the expected count than square-root-of-time in most cells"
