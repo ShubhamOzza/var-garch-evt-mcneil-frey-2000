@@ -56,3 +56,9 @@ I wrote the notebook in the paper's order: the paper in one page, the data, the 
 While writing I checked each sentence against the results and fixed three that said more than the numbers did: a kurtosis claim that now has its own value, a p-value of 0.052 that rounded to "0.05" and read as a rejection, and a line about the t model that understated how badly it does after 1993. Then I ran the humanizer pass and the linter on every prose file.
 
 Code: tools/make_notebook.py, README.template.md, docs/index.template.html, MODEL_CARD.md.
+
+## 6. Portfolio card
+
+The portfolio card is written by tools/make_card.py from results.json, and its thumbnail is drawn from the saved S&P 500 losses and 99% forecasts between September 1987 and March 1988, so the picture is real data and the text has no typed numbers.
+
+Code: tools/make_card.py.
