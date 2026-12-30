@@ -14,3 +14,17 @@ Two things I found while reading:
 - Table 1 comes from "an arbitrary thousand day excerpt" of the S&P 500 with no dates. I measured Figure 1 at 400 dpi: in both panels the crash spike sits at index 563 of the 1,000 days.
 
 The old notebook moved to notebooks/_october_version.ipynb so its numbers can be compared with the new code. The tutor notes and LinkedIn draft are local only.
+
+## 2. Pre-registration
+
+Before computing anything new I wrote every setting into config.yaml and committed it on its own: the window (1,000 days) and tail size (k = 100) from the paper, the test periods, the seeds, the tolerance for each table and the five claims I test on both periods. Table 2 and the one-day extension had already been run in October, so the file says plainly that their tolerance rule was set after seeing them. Everything else (Tables 1, 3, 4, 5, the Section 2.3 simulation, the expected shortfall and multi-day extension) was registered blind.
+
+## 3. The package and its tests
+
+I split the October notebook's code into a package, src/mfevt, with one module per stage of the paper: data.py (Yahoo and FRED downloads, cached), garch.py (AR(1)-GARCH(1,1) by normal pseudo likelihood, Section 2.1), evt.py (GPD fit at the (k+1)th order statistic, equations 9 and 10, the expected shortfall formula, Hill and historical simulation), backtest.py (daily refits, Sections 3 to 5), stattests.py (binomial test, the one-sided bootstrap of Section 4.3, Christoffersen), simulation.py (Section 2.3) and replicate.py, which builds each table next to the paper's numbers and scores it.
+
+The expected shortfall formula had to be derived because its page is cut off in my copy. From equation (14), excesses over z_q are again GPD with scale beta + xi(z_q - u), so E[Z | Z > z_q] = z_q/(1 - xi) + (beta - xi u)/(1 - xi). A unit test checks it against a numerical integral, and another checks that it gives the paper's Table 3 (1.52, 1.42, 1.39) from the paper's Table 1 parameters. It does.
+
+Tests use synthetic data only to check formulas: the GPD quantile against scipy, parameter recovery, Hill on an exact Pareto, the bootstrap's size under the null, Christoffersen on clustered hits, and a no look-ahead test (changing the day being forecast does not change its forecast).
+
+Code: src/mfevt/*.py, tests/test_mfevt.py.

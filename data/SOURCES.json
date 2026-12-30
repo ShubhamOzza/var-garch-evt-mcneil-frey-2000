@@ -1,0 +1,4 @@
+{
+  "sp500_daily.csv": {"source": "Yahoo Finance, ^GSPC daily close (not adjusted)", "retrieved": "2026-10-22", "range": "1959-12-01 to 2026-09-30", "how": "yfinance.download('^GSPC', start='1959-12-01', end='2026-10-01', auto_adjust=False)"},
+  "dexusuk.csv": {"source": "FRED, series DEXUSUK (U.S. dollars to one British pound, noon buying rates in New York)", "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DEXUSUK", "retrieved": "2026-10-22", "range": "1971-01-04 to 2026-09"}
+}
