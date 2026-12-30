@@ -27,19 +27,23 @@ class GarchFit:
     params: np.ndarray          # raw parameter vector, used to warm start the next day
 
 
-def fit(window: np.ndarray, likelihood: str = "normal", start: np.ndarray | None = None) -> GarchFit:
+def fit(window: np.ndarray, likelihood: str = "normal", start: np.ndarray | None = None,
+        constant: bool = False) -> GarchFit:
+    """constant=True adds an intercept to the mean (not the paper's model; used only for a post-hoc check)."""
     dist = Normal() if likelihood == "normal" else StudentsT()
-    model = ARX(window, lags=1, constant=False, volatility=GARCH(1, 0, 1), distribution=dist)
+    model = ARX(window, lags=1, constant=constant, volatility=GARCH(1, 0, 1), distribution=dist)
     res = model.fit(disp="off", starting_values=start, show_warning=False)
     p = res.params.values
-    phi, a0, a1, b = p[:4]
-    nu = float(p[4]) if likelihood != "normal" else None
+    c0 = float(p[0]) if constant else 0.0
+    p_ = p[1:] if constant else p
+    phi, a0, a1, b = p_[:4]
+    nu = float(p_[4]) if likelihood != "normal" else None
     eps = res.resid
     sig = res.conditional_volatility
     ok = ~np.isnan(eps)
     sigma_next = float(np.sqrt(a0 + a1 * eps[-1] ** 2 + b * sig[-1] ** 2))
     return GarchFit(phi=float(phi), a0=float(a0), a1=float(a1), b=float(b), nu=nu,
-                    resid=(eps[ok] / sig[ok]), mu_next=float(phi * window[-1]), sigma_next=sigma_next,
+                    resid=(eps[ok] / sig[ok]), mu_next=float(c0 + phi * window[-1]), sigma_next=sigma_next,
                     x_last=float(window[-1]), eps_last=float(eps[-1]), sigma_last=float(sig[-1]),
                     sigma_path=sig, params=p)
 

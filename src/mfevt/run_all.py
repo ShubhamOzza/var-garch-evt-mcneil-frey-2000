@@ -101,6 +101,71 @@ def build_tables(res: dict, tg: dict, cfg: dict) -> dict:
     return T
 
 
+def prose(res: dict, tg: dict, cfg: dict) -> dict:
+    """Flat values for the text of the notebook, README and project page (template tokens cannot address keys
+    such as "0.95", so every number the prose needs gets a plain name here)."""
+    rep, ext, t1, sim = res["replication"], res["extension"], res["table1"], res["simulation"]
+    a = cfg["tolerance"]["alpha"]
+    mism = [f"{R.SERIES[s]}, q = {r['q']:g}, {R.METHODS[r['method']].lower()}: {r['ours']} ({r['p_ours']:.2f}) against "
+            f"{r['paper']} ({r['p_paper']:.2f})"
+            for s in R.SERIES for r in rep["table2_vs_paper"][s]["rows"] if not r["same_verdict"]]
+    worst = max((abs(r["gap_sd"]), R.SERIES[s], r) for s in R.SERIES for r in rep["table2_vs_paper"][s]["rows"])
+
+    def rejected(period, m, qs=("0.95", "0.99", "0.995")):
+        return int(sum(res[period]["table2"][s]["cells"][q][m][1] <= a for s in R.SERIES for q in qs))
+
+    def es_p(period, m):
+        return [res[period]["table4"][s][q][m]["p"] for s in R.SERIES for q in res[period]["table4"][s]]
+
+    sens = t1["sensitivity"]
+    out = {
+        "n_sp": res["data"]["sp500"]["n_losses"], "n_gbp": res["data"]["gbp"]["n_losses"],
+        "test_sp": rep["table2"]["sp500"]["n_test"], "test_gbp": rep["table2"]["gbp"]["n_test"],
+        "paper_test_sp": tg["table2"]["series"]["sp500"]["n_test"], "paper_test_gbp": tg["table2"]["series"]["gbp"]["n_test"],
+        "ext_test_sp": ext["table2"]["sp500"]["n_test"], "ext_test_gbp": ext["table2"]["gbp"]["n_test"],
+        "ext_first_sp": ext["table2"]["sp500"]["first"], "ext_first_gbp": ext["table2"]["gbp"]["first"],
+        "ext_last": ext["table2"]["sp500"]["last"],
+        "t1_ok": t1["n_ok"], "t1_checks": 6,
+        "t1_thr_gap_pct": t1["checks"]["losses"]["threshold_gap_pct"],
+        "t1_xi_gap_se": t1["checks"]["losses"]["xi_gap_in_se"], "t1_beta_gap_se": t1["checks"]["losses"]["beta_gap_in_se"],
+        "t1_sens_xi_lo": min(x["xi_losses"] for x in sens), "t1_sens_xi_hi": max(x["xi_losses"] for x in sens),
+        "t1_sens_thr_lo": min(x["threshold_losses"] for x in sens), "t1_sens_thr_hi": max(x["threshold_losses"] for x in sens),
+        "t1_sens_offsets": f"{min(cfg['table1']['sensitivity_offsets'])} to +{max(cfg['table1']['sensitivity_offsets'])}",
+        "ph_loss_u": t1["post_hoc_constant"]["losses"]["threshold"], "ph_loss_xi": t1["post_hoc_constant"]["losses"]["xi"],
+        "ph_loss_beta": t1["post_hoc_constant"]["losses"]["beta"], "ph_gain_u": t1["post_hoc_constant"]["gains"]["threshold"],
+        "ph_gain_xi": t1["post_hoc_constant"]["gains"]["xi"], "ph_gain_beta": t1["post_hoc_constant"]["gains"]["beta"],
+        "t3_our_99": res["table3"]["gpd_from_our_params"][1], "t3_paper_99": tg["table3"]["gpd"][1],
+        "t2_same": rep["table2_summary"]["n_same_verdict"], "t2_cells": rep["table2_summary"]["n_cells"],
+        "t2_1sd": rep["table2_summary"]["n_within_1sd"], "t2_2sd": rep["table2_summary"]["n_within_2sd"],
+        "t2_mismatch": "; ".join(mism) if mism else "none",
+        "t2_worst_gap_sd": worst[0], "t2_worst_cell": f"{worst[1]}, q = {worst[2]['q']:g}, {R.METHODS[worst[2]['method']].lower()}",
+        "t2_worst_ours": worst[2]["ours"], "t2_worst_paper": worst[2]["paper"],
+        "rep_cnorm_rejected": rejected("replication", "cnorm"), "rep_uevt_rejected": rejected("replication", "uevt"),
+        "rep_cevt_rejected": rejected("replication", "cevt"), "rep_ct_rejected": rejected("replication", "ct"),
+        "ext_cnorm_rejected": rejected("extension", "cnorm"), "ext_uevt_rejected": rejected("extension", "uevt"),
+        "ext_cevt_rejected": rejected("extension", "cevt"), "ext_ct_rejected": rejected("extension", "ct"),
+        "ext_cevt_min_p": min(res["extension"]["table2"][s]["cells"][q]["cevt"][1] for s in R.SERIES
+                              for q in res["extension"]["table2"][s]["cells"]),
+        "t4_same": rep["table4_vs_paper"]["n_same_verdict"], "t4_cells": rep["table4_vs_paper"]["n_cells"],
+        "t4_normal_max_p_rep": max(es_p("replication", "cnorm")), "t4_normal_max_p_ext": max(es_p("extension", "cnorm")),
+        "t4_gpd_min_p_ext": min(es_p("extension", "cevt")),
+        "t4_gpd_rejected_ext": int(sum(p <= a for p in es_p("extension", "cevt"))),
+        "t4_gpd_rejected_rep": int(sum(p <= a for p in es_p("replication", "cevt"))),
+        "t5_same_winner": rep["table5_vs_paper"]["n_same_winner"], "t5_cells": rep["table5_vs_paper"]["n_cells"],
+        "t5_rep_mc_closer": rep["claims"]["c5_closer"], "t5_ext_mc_closer": ext["claims"]["c5_closer"],
+        "t5_ext_sqrt_closer": ext["claims"]["c5_cells"] - ext["claims"]["c5_closer"],
+        "claims_rep": rep["claims"]["n_hold"], "claims_ext": ext["claims"]["n_hold"], "claims_n": len(cfg["claims"]),
+        "ind_rep_uevt_p_sp": rep["independence"]["sp500"]["uevt"]["p"], "ind_rep_cevt_p_sp": rep["independence"]["sp500"]["cevt"]["p"],
+        "ind_ext_cevt_p_sp": ext["independence"]["sp500"]["cevt"]["p"], "ind_ext_cevt_p_gbp": ext["independence"]["gbp"]["cevt"]["p"],
+        "ind_ext_uevt_p_sp": ext["independence"]["sp500"]["uevt"]["p"],
+        "ind_ext_cevt_b2b_sp": ext["independence"]["sp500"]["cevt"]["back_to_back"],
+        "sim_gpd_k": sim["gpd_argmin_k"], "sim_hill_k": sim["hill_argmin_k"], "sim_truth": sim["truth"],
+        "sim_hs_over_gpd": sim["hs_mse"] / sim["gpd_min_mse"], "sim_hill_blowup": sim["hill_min_mse_k160_plus"] / sim["hill_min_mse"],
+        "sim_gpd_robust_pct": 100 * sim["gpd_max_rel_above_min_60_300"],
+    }
+    return out
+
+
 def main(refit: bool = False) -> dict:
     cfg, tg = load_config(), load_targets()
     res: dict = {}
@@ -150,13 +215,16 @@ def main(refit: bool = False) -> dict:
         "uevt_var99": float(bt["sp500"].loc["1987-10-19", "var_uevt_0.99"]),
     }
 
+    res["prose"] = prose(res, tg, cfg)
+
     figures.window_1987(R.table1_window(x["sp500"], cfg))
     figures.tails(R.table1_window(x["sp500"], cfg), cfg["method"]["k"])
     figures.simulation(sim)
     figures.crash_1987(bt["sp500"])
     figures.es_residuals(bt["gbp"], "$/£ 1980-1996")
     figures.extension_rates({"S&P 500, Jul 1993 - Sep 2026": bte["sp500"], "$/£, Jun 1996 - Sep 2026": bte["gbp"]})
-    figures.multiday(rep["table5"], R.SERIES)
+    figures.multiday({"Paper's period (1960-1993, 1980-1996)": rep["table5"],
+                      "After the paper (1993/96 to 2026)": res["extension"]["table5"]}, R.SERIES)
 
     out = ROOT / "reports" / "results.json"
     out.write_text(json.dumps(res, indent=1, default=lambda o: o.item() if hasattr(o, "item") else str(o)),

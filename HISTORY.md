@@ -28,3 +28,23 @@ The expected shortfall formula had to be derived because its page is cut off in 
 Tests use synthetic data only to check formulas: the GPD quantile against scipy, parameter recovery, Hill on an exact Pareto, the bootstrap's size under the null, Christoffersen on clustered hits, and a no look-ahead test (changing the day being forecast does not change its forecast).
 
 Code: src/mfevt/*.py, tests/test_mfevt.py.
+
+## 4. The full run
+
+I ran every backtest from scratch: the two series over the paper's periods and over the years after it, four VaR methods at three levels each day, expected shortfall for two of them, and 1,000 simulated ten-day paths per day for Table 5. On eight cores this took about seven minutes, far less than the October notebook needed, because each block of days now runs in parallel. The daily forecasts are saved in reports/ so the notebook and the tests can read them without refitting.
+
+What I saw first:
+
+- Test lengths come out at 7,427 days for the S&P 500 and 3,282 for sterling against the paper's 7,414 and 3,274. The paper does not say which holidays its data sources skip, and a dozen days either way does not move any count by much.
+- Table 2 gives the paper's accept or reject verdict in 23 of 24 cells, and all 24 counts are within two binomial standard deviations of the paper's after rescaling to its test length. The one different verdict is unconditional EVT at 99.5% on the S&P 500, where p sits next to the 5% line on both sides.
+- Tables 4 and 5 give the same verdicts and the same winner in every cell, and all five claims hold on the paper's period.
+- Table 1 misses one registered check. The loss-side threshold is about 11% below the paper's, while the shape and scale are well inside two standard errors. Moving the window ten days either way changes the threshold by less than one percent, so my guess at the window from Figure 1 is not the cause. After seeing this I tried, as a post-hoc check only, the same GARCH fit with an intercept in the mean: the loss tail then matches the paper almost exactly, but the gain tail moves further away. The paper's equation (5) has no intercept, so I keep the registered model and report both.
+- After 1993, square-root-of-time scaling beats the Monte Carlo method in most multi-day cells, the opposite of the paper. This is the one claim that fails out of sample.
+
+I also fixed three charts: the simulation's error panel needed a log scale (the Hill estimator's error grows by a factor of ten and flattened everything else), the extension panels had overlapping titles, and the multi-day chart now shows both periods.
+
+A note on warm starts: `arch` ignores the previous day's parameters when they sit outside its constraints and starts from its own values, so some days run cold. That changes run time, not the fitted optimum.
+
+The October notebook, its daily CSVs and its four figures are now superseded: the package recomputes all of them, so they moved to a local archive folder outside the repo.
+
+Code: src/mfevt/run_all.py (prose values for the documents), garch.py (optional intercept for the post-hoc check), replicate.py, figures.py.

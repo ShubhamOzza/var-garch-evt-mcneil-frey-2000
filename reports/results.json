@@ -1,0 +1,1721 @@
+{
+ "data": {
+  "sp500": {
+   "n_losses": 8427,
+   "first": "1960-01-05",
+   "last": "1993-06-30",
+   "worst_loss": 22.89972860334535,
+   "worst_date": "1987-10-19",
+   "excess_kurtosis": 59.67614391524935,
+   "skew": 2.1707709743168238
+  },
+  "gbp": {
+   "n_losses": 4282,
+   "first": "1980-01-03",
+   "last": "1996-05-31",
+   "worst_loss": 3.8427377133885443,
+   "worst_date": "1981-06-04",
+   "excess_kurtosis": 2.9750728102657744,
+   "skew": 0.04571167113646571
+  }
+ },
+ "table1": {
+  "start": "1985-07-26",
+  "end": "1989-07-11",
+  "garch": {
+   "phi": 0.05134294053483935,
+   "a0": 0.06786143718284232,
+   "a1": 0.16053361120647186,
+   "b": 0.8026521476719849,
+   "persistence": 0.9631857588784567,
+   "peak_sigma": 9.37164761840562
+  },
+  "losses": {
+   "threshold": 1.0838213370726748,
+   "xi": 0.19810674274458784,
+   "xi_se": 0.10965989710017614,
+   "beta": 0.6075782225868402,
+   "beta_se": 0.08936323057287807
+  },
+  "gains": {
+   "threshold": 1.1752213979382828,
+   "xi": -0.11681173815196114,
+   "xi_se": 0.08673575282025214,
+   "beta": 0.6165234541032696,
+   "beta_se": 0.08129380524680506
+  },
+  "checks": {
+   "losses": {
+    "threshold_ok": false,
+    "xi_ok": true,
+    "beta_ok": true,
+    "xi_gap_in_se": -0.2122398135689522,
+    "beta_gap_in_se": 0.4446991301892168,
+    "threshold_gap_pct": -10.796597771796323
+   },
+   "gains": {
+    "threshold_ok": true,
+    "xi_ok": true,
+    "beta_ok": true,
+    "xi_gap_in_se": -0.2312415350217904,
+    "beta_gap_in_se": 0.3483981532059445,
+    "threshold_gap_pct": 4.930481958775235
+   }
+  },
+  "all_ok": false,
+  "n_ok": 5,
+  "sensitivity": [
+   {
+    "offset": -10,
+    "xi_losses": 0.20926698369010674,
+    "beta_losses": 0.5932221608556405,
+    "threshold_losses": 1.082026816620928,
+    "xi_gains": -0.10032975202611326
+   },
+   {
+    "offset": -5,
+    "xi_losses": 0.19819511481377697,
+    "beta_losses": 0.6045197745137412,
+    "threshold_losses": 1.087681996405006,
+    "xi_gains": -0.11626209611978297
+   },
+   {
+    "offset": 0,
+    "xi_losses": 0.19810674274458784,
+    "beta_losses": 0.6075782225868402,
+    "threshold_losses": 1.0838213370726748,
+    "xi_gains": -0.11681173815196114
+   },
+   {
+    "offset": 5,
+    "xi_losses": 0.21225413902179868,
+    "beta_losses": 0.5930307166594511,
+    "threshold_losses": 1.0841380503058071,
+    "xi_gains": -0.11841346671042544
+   },
+   {
+    "offset": 10,
+    "xi_losses": 0.22103551953965722,
+    "beta_losses": 0.5819818421878393,
+    "threshold_losses": 1.0769776458014633,
+    "xi_gains": -0.10827823238162239
+   }
+  ],
+  "post_hoc_constant": {
+   "losses": {
+    "threshold": 1.2077945666057268,
+    "xi": 0.23002866695392504,
+    "beta": 0.5728437707490264
+   },
+   "gains": {
+    "threshold": 1.0642941498055045,
+    "xi": -0.13989890483242182,
+    "beta": 0.6402402411135499
+   }
+  },
+  "sens_xi_losses_range": [
+   0.19810674274458784,
+   0.22103551953965722
+  ]
+ },
+ "table3": {
+  "q": [
+   0.95,
+   0.99,
+   0.995
+  ],
+  "gpd_from_paper_params": [
+   1.520991495282909,
+   1.4189321415369565,
+   1.3933995957752385
+  ],
+  "normal": [
+   1.2540403435960457,
+   1.1456645199483246,
+   1.1227252525619773
+  ],
+  "gpd_limit": 1.2886597938144329,
+  "gpd_from_our_params": [
+   1.5661653322815257,
+   1.4185603758337086,
+   1.3843262888603898
+  ],
+  "our_limit": 1.2470487698358195,
+  "max_abs_diff": 0.004335480051675278,
+  "pass": true
+ },
+ "simulation": {
+  "truth": 3.746947387979196,
+  "gpd_argmin_k": 90,
+  "gpd_min_mse": 0.08988293775009072,
+  "gpd_mse_k100": 0.09011721273072848,
+  "gpd_max_rel_above_min_60_300": 0.04187444759052106,
+  "hill_argmin_k": 40,
+  "hill_min_mse": 0.09444829049564331,
+  "hill_min_mse_k160_plus": 0.8721221133840387,
+  "hs_mse": 0.12760871309513042,
+  "hs_bias": -0.0534953848171847,
+  "gpd_bias_k100": 0.006726202643017699,
+  "checks": {
+   "gpd_argmin_in_range": true,
+   "gpd_robust": true,
+   "hill_blows_up": true,
+   "hs_worse_than_evt": true
+  },
+  "all_ok": true
+ },
+ "replication": {
+  "table2": {
+   "sp500": {
+    "n_test": 7427,
+    "first": "1963-12-26",
+    "last": "1993-06-30",
+    "cells": {
+     "0.95": {
+      "expected": 371.3500000000003,
+      "cevt": [
+       368,
+       0.8940946291909939
+      ],
+      "cnorm": [
+       348,
+       0.22072624422181958
+      ],
+      "ct": [
+       371,
+       1.0
+      ],
+      "uevt": [
+       402,
+       0.10434851938950924
+      ]
+     },
+     "0.99": {
+      "expected": 74.27000000000007,
+      "cevt": [
+       72,
+       0.8610284692426615
+      ],
+      "cnorm": [
+       95,
+       0.01944147218926237
+      ],
+      "ct": [
+       74,
+       1.0
+      ],
+      "uevt": [
+       85,
+       0.22012612408516574
+      ]
+     },
+     "0.995": {
+      "expected": 37.13500000000003,
+      "cevt": [
+       42,
+       0.4100034434253159
+      ],
+      "cnorm": [
+       58,
+       0.0012712595641524004
+      ],
+      "ct": [
+       42,
+       0.4100034434253159
+      ],
+      "uevt": [
+       49,
+       0.05778674577753269
+      ]
+     }
+    }
+   },
+   "gbp": {
+    "n_test": 3282,
+    "first": "1983-11-03",
+    "last": "1996-05-31",
+    "cells": {
+     "0.95": {
+      "expected": 164.10000000000014,
+      "cevt": [
+       166,
+       0.8726954281293193
+      ],
+      "cnorm": [
+       175,
+       0.3781948096095422
+      ],
+      "ct": [
+       187,
+       0.07134915595314292
+      ],
+      "uevt": [
+       163,
+       0.9680563760069937
+      ]
+     },
+     "0.99": {
+      "expected": 32.82000000000003,
+      "cevt": [
+       36,
+       0.5390980489785617
+      ],
+      "cnorm": [
+       62,
+       4.039506718697937e-06
+      ],
+      "ct": [
+       38,
+       0.3349515748374141
+      ],
+      "uevt": [
+       36,
+       0.5390980489785617
+      ]
+     },
+     "0.995": {
+      "expected": 16.410000000000014,
+      "cevt": [
+       18,
+       0.6210189820555383
+      ],
+      "cnorm": [
+       41,
+       2.904216941825609e-07
+      ],
+      "ct": [
+       18,
+       0.6210189820555383
+      ],
+      "uevt": [
+       21,
+       0.26270752905009703
+      ]
+     }
+    }
+   }
+  },
+  "table4": {
+   "sp500": {
+    "0.95": {
+     "cevt": {
+      "n": 368,
+      "mean_resid": 0.06541329787429934,
+      "p": 0.0569
+     },
+     "cnorm": {
+      "n": 348,
+      "mean_resid": 0.21379129191067375,
+      "p": 0.0
+     }
+    },
+    "0.99": {
+     "cevt": {
+      "n": 72,
+      "mean_resid": 0.3333298244500663,
+      "p": 0.005
+     },
+     "cnorm": {
+      "n": 95,
+      "mean_resid": 0.4902728503082257,
+      "p": 0.0
+     }
+    },
+    "0.995": {
+     "cevt": {
+      "n": 42,
+      "mean_resid": 0.4888031622529756,
+      "p": 0.0051
+     },
+     "cnorm": {
+      "n": 58,
+      "mean_resid": 0.7127831914624254,
+      "p": 0.0
+     }
+    }
+   },
+   "gbp": {
+    "0.95": {
+     "cevt": {
+      "n": 166,
+      "mean_resid": 0.018043924328364304,
+      "p": 0.3407
+     },
+     "cnorm": {
+      "n": 175,
+      "mean_resid": 0.2457955495026336,
+      "p": 0.0
+     }
+    },
+    "0.99": {
+     "cevt": {
+      "n": 36,
+      "mean_resid": 0.052575525358792535,
+      "p": 0.2535
+     },
+     "cnorm": {
+      "n": 62,
+      "mean_resid": 0.2816708739793401,
+      "p": 0.0
+     }
+    },
+    "0.995": {
+     "cevt": {
+      "n": 18,
+      "mean_resid": 0.12343771210806216,
+      "p": 0.1508
+     },
+     "cnorm": {
+      "n": 41,
+      "mean_resid": 0.30813570131011253,
+      "p": 0.0001
+     }
+    }
+   }
+  },
+  "table5": {
+   "sp500": {
+    "h5": {
+     "n_test": 7423,
+     "0.95": {
+      "expected": 371.1500000000003,
+      "cevt": 390,
+      "sqrt": 581,
+      "mc_closer": true
+     },
+     "0.99": {
+      "expected": 74.23000000000006,
+      "cevt": 83,
+      "sqrt": 168,
+      "mc_closer": true
+     }
+    },
+    "h10": {
+     "n_test": 7418,
+     "0.95": {
+      "expected": 370.9000000000003,
+      "cevt": 411,
+      "sqrt": 627,
+      "mc_closer": true
+     },
+     "0.99": {
+      "expected": 74.18000000000006,
+      "cevt": 90,
+      "sqrt": 197,
+      "mc_closer": true
+     }
+    }
+   },
+   "gbp": {
+    "h5": {
+     "n_test": 3278,
+     "0.95": {
+      "expected": 163.90000000000015,
+      "cevt": 175,
+      "sqrt": 189,
+      "mc_closer": true
+     },
+     "0.99": {
+      "expected": 32.78000000000003,
+      "cevt": 49,
+      "sqrt": 44,
+      "mc_closer": false
+     }
+    },
+    "h10": {
+     "n_test": 3273,
+     "0.95": {
+      "expected": 163.65000000000015,
+      "cevt": 175,
+      "sqrt": 193,
+      "mc_closer": true
+     },
+     "0.99": {
+      "expected": 32.73000000000003,
+      "cevt": 41,
+      "sqrt": 39,
+      "mc_closer": false
+     }
+    }
+   }
+  },
+  "independence": {
+   "sp500": {
+    "cevt": {
+     "back_to_back": 1,
+     "p": 0.7316858952256108
+    },
+    "cnorm": {
+     "back_to_back": 1,
+     "p": 0.8383435941209841
+    },
+    "ct": {
+     "back_to_back": 1,
+     "p": 0.7694071277828869
+    },
+    "uevt": {
+     "back_to_back": 10,
+     "p": 3.2193461553659454e-08
+    }
+   },
+   "gbp": {
+    "cevt": {
+     "back_to_back": 0,
+     "p": 0.37145726616896535
+    },
+    "cnorm": {
+     "back_to_back": 0,
+     "p": 0.12223343933694017
+    },
+    "ct": {
+     "back_to_back": 0,
+     "p": 0.34532726766165234
+    },
+    "uevt": {
+     "back_to_back": 3,
+     "p": 0.006714412470328785
+    }
+   }
+  },
+  "claims": {
+   "c1": true,
+   "c2": true,
+   "c3": true,
+   "c4": true,
+   "c5": true,
+   "c5_closer": 6,
+   "c5_cells": 8,
+   "n_hold": 5
+  },
+  "table2_vs_paper": {
+   "sp500": {
+    "rows": [
+     {
+      "q": 0.95,
+      "method": "cevt",
+      "ours": 368,
+      "p_ours": 0.8940946291909939,
+      "paper": 366,
+      "p_paper": 0.81,
+      "gap_sd": 0.07225084837519803,
+      "same_verdict": true
+     },
+     {
+      "q": 0.95,
+      "method": "cnorm",
+      "ours": 348,
+      "p_ours": 0.22072624422181958,
+      "paper": 384,
+      "p_paper": 0.49,
+      "gap_sd": -1.9508159552952267,
+      "same_verdict": true
+     },
+     {
+      "q": 0.95,
+      "method": "ct",
+      "ours": 371,
+      "p_ours": 1.0,
+      "paper": 404,
+      "p_paper": 0.08,
+      "gap_sd": -1.7930981649294262,
+      "same_verdict": true
+     },
+     {
+      "q": 0.95,
+      "method": "uevt",
+      "ours": 402,
+      "p_ours": 0.10434851938950924,
+      "paper": 402,
+      "p_paper": 0.1,
+      "gap_sd": -0.03749582260266099,
+      "same_verdict": true
+     },
+     {
+      "q": 0.99,
+      "method": "cevt",
+      "ours": 72,
+      "p_ours": 0.8610284692426615,
+      "paper": 73,
+      "p_paper": 0.91,
+      "gap_sd": -0.13143311009983555,
+      "same_verdict": true
+     },
+     {
+      "q": 0.99,
+      "method": "cnorm",
+      "ours": 95,
+      "p_ours": 0.01944147218926237,
+      "paper": 104,
+      "p_paper": 0.0,
+      "gap_sd": -1.0699154931695087,
+      "same_verdict": true
+     },
+     {
+      "q": 0.99,
+      "method": "ct",
+      "ours": 74,
+      "p_ours": 1.0,
+      "paper": 78,
+      "p_paper": 0.68,
+      "gap_sd": -0.48201046116967095,
+      "same_verdict": true
+     },
+     {
+      "q": 0.99,
+      "method": "uevt",
+      "ours": 85,
+      "p_ours": 0.22012612408516574,
+      "paper": 86,
+      "p_paper": 0.18,
+      "gap_sd": -0.13408911818388136,
+      "same_verdict": true
+     },
+     {
+      "q": 0.995,
+      "method": "cevt",
+      "ours": 42,
+      "p_ours": 0.4100034434253159,
+      "paper": 43,
+      "p_paper": 0.36,
+      "gap_sd": -0.17676061616579644,
+      "same_verdict": true
+     },
+     {
+      "q": 0.995,
+      "method": "cnorm",
+      "ours": 58,
+      "p_ours": 0.0012712595641524004,
+      "paper": 63,
+      "p_paper": 0.0,
+      "gap_sd": -0.839995357570034,
+      "same_verdict": true
+     },
+     {
+      "q": 0.995,
+      "method": "ct",
+      "ours": 42,
+      "p_ours": 0.4100034434253159,
+      "paper": 45,
+      "p_paper": 0.22,
+      "gap_sd": -0.5060723172227068,
+      "same_verdict": true
+     },
+     {
+      "q": 0.995,
+      "method": "uevt",
+      "ours": 49,
+      "p_ours": 0.05778674577753269,
+      "paper": 50,
+      "p_paper": 0.04,
+      "gap_sd": -0.1787780771053543,
+      "same_verdict": false
+     }
+    ],
+    "n_cells": 12,
+    "n_same_verdict": 11,
+    "n_within_1sd": 9,
+    "n_within_2sd": 12,
+    "all_within_tol": true
+   },
+   "gbp": {
+    "rows": [
+     {
+      "q": 0.95,
+      "method": "cevt",
+      "ours": 166,
+      "p_ours": 0.8726954281293193,
+      "paper": 151,
+      "p_paper": 0.32,
+      "gap_sd": 1.1703854857398048,
+      "same_verdict": true
+     },
+     {
+      "q": 0.95,
+      "method": "cnorm",
+      "ours": 175,
+      "p_ours": 0.3781948096095422,
+      "paper": 169,
+      "p_paper": 0.69,
+      "gap_sd": 0.44692687789972285,
+      "same_verdict": true
+     },
+     {
+      "q": 0.95,
+      "method": "ct",
+      "ours": 187,
+      "p_ours": 0.07134915595314292,
+      "paper": 186,
+      "p_paper": 0.08,
+      "gap_sd": 0.04363718586971955,
+      "same_verdict": true
+     },
+     {
+      "q": 0.95,
+      "method": "uevt",
+      "ours": 163,
+      "p_ours": 0.9680563760069937,
+      "paper": 156,
+      "p_paper": 0.55,
+      "gap_sd": 0.5294612641639508,
+      "same_verdict": true
+     },
+     {
+      "q": 0.99,
+      "method": "cevt",
+      "ours": 36,
+      "p_ours": 0.5390980489785617,
+      "paper": 35,
+      "p_paper": 0.72,
+      "gap_sd": 0.16023459405978768,
+      "same_verdict": true
+     },
+     {
+      "q": 0.99,
+      "method": "cnorm",
+      "ours": 62,
+      "p_ours": 4.039506718697937e-06,
+      "paper": 56,
+      "p_paper": 0.0,
+      "gap_sd": 1.0273424407387073,
+      "same_verdict": true
+     },
+     {
+      "q": 0.99,
+      "method": "ct",
+      "ours": 38,
+      "p_ours": 0.3349515748374141,
+      "paper": 40,
+      "p_paper": 0.22,
+      "gap_sd": -0.3675655283909899,
+      "same_verdict": true
+     },
+     {
+      "q": 0.99,
+      "method": "uevt",
+      "ours": 36,
+      "p_ours": 0.5390980489785617,
+      "paper": 35,
+      "p_paper": 0.72,
+      "gap_sd": 0.16023459405978768,
+      "same_verdict": true
+     },
+     {
+      "q": 0.995,
+      "method": "cevt",
+      "ours": 18,
+      "p_ours": 0.6210189820555383,
+      "paper": 21,
+      "p_paper": 0.26,
+      "gap_sd": -0.7542078206199243,
+      "same_verdict": true
+     },
+     {
+      "q": 0.995,
+      "method": "cnorm",
+      "ours": 41,
+      "p_ours": 2.904216941825609e-07,
+      "paper": 41,
+      "p_paper": 0.0,
+      "gap_sd": -0.02476277929562901,
+      "same_verdict": true
+     },
+     {
+      "q": 0.995,
+      "method": "ct",
+      "ours": 18,
+      "p_ours": 0.6210189820555383,
+      "paper": 21,
+      "p_paper": 0.26,
+      "gap_sd": -0.7542078206199243,
+      "same_verdict": true
+     },
+     {
+      "q": 0.995,
+      "method": "uevt",
+      "ours": 21,
+      "p_ours": 0.26270752905009703,
+      "paper": 21,
+      "p_paper": 0.26,
+      "gap_sd": -0.012683374761175792,
+      "same_verdict": true
+     }
+    ],
+    "n_cells": 12,
+    "n_same_verdict": 12,
+    "n_within_1sd": 10,
+    "n_within_2sd": 12,
+    "all_within_tol": true
+   }
+  },
+  "table2_summary": {
+   "n_cells": 24,
+   "n_same_verdict": 23,
+   "n_within_1sd": 19,
+   "n_within_2sd": 24
+  },
+  "table4_vs_paper": {
+   "n_cells": 6,
+   "n_same_verdict": 6
+  },
+  "table5_vs_paper": {
+   "n_cells": 8,
+   "n_same_winner": 8
+  }
+ },
+ "extension": {
+  "table2": {
+   "sp500": {
+    "n_test": 8369,
+    "first": "1993-07-01",
+    "last": "2026-09-30",
+    "cells": {
+     "0.95": {
+      "expected": 418.4500000000004,
+      "cevt": [
+       432,
+       0.4982714417252143
+      ],
+      "cnorm": [
+       443,
+       0.21907482285713628
+      ],
+      "ct": [
+       469,
+       0.012136654454126249
+      ],
+      "uevt": [
+       464,
+       0.02397127159037039
+      ]
+     },
+     "0.99": {
+      "expected": 83.69000000000007,
+      "cevt": [
+       98,
+       0.12353707066590862
+      ],
+      "cnorm": [
+       180,
+       3.241824570950958e-20
+      ],
+      "ct": [
+       123,
+       4.5801596447115714e-05
+      ],
+      "uevt": [
+       113,
+       0.0020496376198823837
+      ]
+     },
+     "0.995": {
+      "expected": 41.845000000000034,
+      "cevt": [
+       55,
+       0.05195227466952766
+      ],
+      "cnorm": [
+       115,
+       8.014748345469339e-21
+      ],
+      "ct": [
+       66,
+       0.000461089690991976
+      ],
+      "uevt": [
+       73,
+       1.1975541372873966e-05
+      ]
+     }
+    }
+   },
+   "gbp": {
+    "n_test": 7913,
+    "first": "1996-06-03",
+    "last": "2026-09-30",
+    "cells": {
+     "0.95": {
+      "expected": 395.6500000000004,
+      "cevt": [
+       411,
+       0.42396856654643034
+      ],
+      "cnorm": [
+       413,
+       0.36667958905334863
+      ],
+      "ct": [
+       443,
+       0.016420608412408198
+      ],
+      "uevt": [
+       398,
+       0.8973851509699791
+      ]
+     },
+     "0.99": {
+      "expected": 79.13000000000007,
+      "cevt": [
+       88,
+       0.3089410686242767
+      ],
+      "cnorm": [
+       128,
+       3.255558606124133e-07
+      ],
+      "ct": [
+       94,
+       0.10086990645601376
+      ],
+      "uevt": [
+       85,
+       0.4974927828568646
+      ]
+     },
+     "0.995": {
+      "expected": 39.56500000000003,
+      "cevt": [
+       44,
+       0.47238018641098534
+      ],
+      "cnorm": [
+       89,
+       1.4346409463184707e-11
+      ],
+      "ct": [
+       43,
+       0.5761997943417696
+      ],
+      "uevt": [
+       39,
+       1.0
+      ]
+     }
+    }
+   }
+  },
+  "table4": {
+   "sp500": {
+    "0.95": {
+     "cevt": {
+      "n": 432,
+      "mean_resid": 0.045903768169939865,
+      "p": 0.0989
+     },
+     "cnorm": {
+      "n": 443,
+      "mean_resid": 0.31311457269230497,
+      "p": 0.0
+     }
+    },
+    "0.99": {
+     "cevt": {
+      "n": 98,
+      "mean_resid": 0.10760027638781582,
+      "p": 0.0923
+     },
+     "cnorm": {
+      "n": 180,
+      "mean_resid": 0.3704204585977531,
+      "p": 0.0
+     }
+    },
+    "0.995": {
+     "cevt": {
+      "n": 55,
+      "mean_resid": 0.12210656729668505,
+      "p": 0.1398
+     },
+     "cnorm": {
+      "n": 115,
+      "mean_resid": 0.4792361526612226,
+      "p": 0.0
+     }
+    }
+   },
+   "gbp": {
+    "0.95": {
+     "cevt": {
+      "n": 411,
+      "mean_resid": 0.002398007068412536,
+      "p": 0.4606
+     },
+     "cnorm": {
+      "n": 413,
+      "mean_resid": 0.1900390898174809,
+      "p": 0.0
+     }
+    },
+    "0.99": {
+     "cevt": {
+      "n": 88,
+      "mean_resid": 0.11169648615751279,
+      "p": 0.0934
+     },
+     "cnorm": {
+      "n": 128,
+      "mean_resid": 0.3206150786562097,
+      "p": 0.0
+     }
+    },
+    "0.995": {
+     "cevt": {
+      "n": 44,
+      "mean_resid": 0.24246654119071628,
+      "p": 0.0394
+     },
+     "cnorm": {
+      "n": 89,
+      "mean_resid": 0.3227424738543069,
+      "p": 0.0
+     }
+    }
+   }
+  },
+  "table5": {
+   "sp500": {
+    "h5": {
+     "n_test": 8365,
+     "0.95": {
+      "expected": 418.2500000000004,
+      "cevt": 473,
+      "sqrt": 401,
+      "mc_closer": false
+     },
+     "0.99": {
+      "expected": 83.65000000000008,
+      "cevt": 106,
+      "sqrt": 85,
+      "mc_closer": false
+     }
+    },
+    "h10": {
+     "n_test": 8360,
+     "0.95": {
+      "expected": 418.0000000000004,
+      "cevt": 444,
+      "sqrt": 363,
+      "mc_closer": true
+     },
+     "0.99": {
+      "expected": 83.60000000000008,
+      "cevt": 117,
+      "sqrt": 79,
+      "mc_closer": false
+     }
+    }
+   },
+   "gbp": {
+    "h5": {
+     "n_test": 7909,
+     "0.95": {
+      "expected": 395.45000000000033,
+      "cevt": 429,
+      "sqrt": 416,
+      "mc_closer": false
+     },
+     "0.99": {
+      "expected": 79.09000000000007,
+      "cevt": 99,
+      "sqrt": 81,
+      "mc_closer": false
+     }
+    },
+    "h10": {
+     "n_test": 7904,
+     "0.95": {
+      "expected": 395.20000000000033,
+      "cevt": 470,
+      "sqrt": 462,
+      "mc_closer": false
+     },
+     "0.99": {
+      "expected": 79.04000000000008,
+      "cevt": 123,
+      "sqrt": 101,
+      "mc_closer": false
+     }
+    }
+   }
+  },
+  "independence": {
+   "sp500": {
+    "cevt": {
+     "back_to_back": 4,
+     "p": 0.034813138669268176
+    },
+    "cnorm": {
+     "back_to_back": 9,
+     "p": 0.02218413277060042
+    },
+    "ct": {
+     "back_to_back": 5,
+     "p": 0.046615570249396485
+    },
+    "uevt": {
+     "back_to_back": 9,
+     "p": 2.1776147288120288e-05
+    }
+   },
+   "gbp": {
+    "cevt": {
+     "back_to_back": 1,
+     "p": 0.9827446781970188
+    },
+    "cnorm": {
+     "back_to_back": 1,
+     "p": 0.40143759052211336
+    },
+    "ct": {
+     "back_to_back": 2,
+     "p": 0.4458053784279391
+    },
+    "uevt": {
+     "back_to_back": 7,
+     "p": 3.279010576559421e-05
+    }
+   }
+  },
+  "claims": {
+   "c1": true,
+   "c2": true,
+   "c3": true,
+   "c4": true,
+   "c5": false,
+   "c5_closer": 1,
+   "c5_cells": 8,
+   "n_hold": 4
+  }
+ },
+ "tables": {
+  "table1": {
+   "columns": [
+    "Tail",
+    "Threshold (paper)",
+    "Threshold (mine)",
+    "xi (paper)",
+    "xi (mine)",
+    "beta (paper)",
+    "beta (mine)"
+   ],
+   "rows": [
+    {
+     "Tail": "Losses",
+     "Threshold (paper)": "1.215",
+     "Threshold (mine)": "1.084",
+     "xi (paper)": "0.224 (0.122)",
+     "xi (mine)": "0.198 (0.110)",
+     "beta (paper)": "0.568 (0.089)",
+     "beta (mine)": "0.608 (0.089)"
+    },
+    {
+     "Tail": "Gains",
+     "Threshold (paper)": "1.120",
+     "Threshold (mine)": "1.175",
+     "xi (paper)": "-0.096 (0.090)",
+     "xi (mine)": "-0.117 (0.087)",
+     "beta (paper)": "0.589 (0.079)",
+     "beta (mine)": "0.617 (0.081)"
+    }
+   ]
+  },
+  "table3": {
+   "columns": [
+    "q",
+    "GPD (paper)",
+    "GPD (from the paper's Table 1)",
+    "GPD (from my Table 1)",
+    "Normal (paper)",
+    "Normal (mine)"
+   ],
+   "rows": [
+    {
+     "q": "0.95",
+     "GPD (paper)": "1.52",
+     "GPD (from the paper's Table 1)": "1.52",
+     "GPD (from my Table 1)": "1.57",
+     "Normal (paper)": "1.25",
+     "Normal (mine)": "1.25"
+    },
+    {
+     "q": "0.99",
+     "GPD (paper)": "1.42",
+     "GPD (from the paper's Table 1)": "1.42",
+     "GPD (from my Table 1)": "1.42",
+     "Normal (paper)": "1.15",
+     "Normal (mine)": "1.15"
+    },
+    {
+     "q": "0.995",
+     "GPD (paper)": "1.39",
+     "GPD (from the paper's Table 1)": "1.39",
+     "GPD (from my Table 1)": "1.38",
+     "Normal (paper)": "1.12",
+     "Normal (mine)": "1.12"
+    }
+   ]
+  },
+  "table2_replication": {
+   "columns": [
+    "Series",
+    "q",
+    "Expected",
+    "Conditional EVT",
+    "Conditional normal",
+    "Conditional t",
+    "Unconditional EVT"
+   ],
+   "rows": [
+    {
+     "Series": "S&P 500",
+     "q": "0.95",
+     "Expected": "371",
+     "Conditional EVT": "368 (0.89) / 366 (0.81)",
+     "Conditional normal": "348 (0.22) / 384 (0.49)",
+     "Conditional t": "371 (1.00) / 404 (0.08)",
+     "Unconditional EVT": "402 (0.10) / 402 (0.10)"
+    },
+    {
+     "Series": "S&P 500",
+     "q": "0.99",
+     "Expected": "74",
+     "Conditional EVT": "72 (0.86) / 73 (0.91)",
+     "Conditional normal": "95 (0.02) / 104 (0.00)",
+     "Conditional t": "74 (1.00) / 78 (0.68)",
+     "Unconditional EVT": "85 (0.22) / 86 (0.18)"
+    },
+    {
+     "Series": "S&P 500",
+     "q": "0.995",
+     "Expected": "37",
+     "Conditional EVT": "42 (0.41) / 43 (0.36)",
+     "Conditional normal": "58 (0.00) / 63 (0.00)",
+     "Conditional t": "42 (0.41) / 45 (0.22)",
+     "Unconditional EVT": "49 (0.06) / 50 (0.04)"
+    },
+    {
+     "Series": "$/\u00a3",
+     "q": "0.95",
+     "Expected": "164",
+     "Conditional EVT": "166 (0.87) / 151 (0.32)",
+     "Conditional normal": "175 (0.38) / 169 (0.69)",
+     "Conditional t": "187 (0.07) / 186 (0.08)",
+     "Unconditional EVT": "163 (0.97) / 156 (0.55)"
+    },
+    {
+     "Series": "$/\u00a3",
+     "q": "0.99",
+     "Expected": "33",
+     "Conditional EVT": "36 (0.54) / 35 (0.72)",
+     "Conditional normal": "62 (0.00) / 56 (0.00)",
+     "Conditional t": "38 (0.33) / 40 (0.22)",
+     "Unconditional EVT": "36 (0.54) / 35 (0.72)"
+    },
+    {
+     "Series": "$/\u00a3",
+     "q": "0.995",
+     "Expected": "16",
+     "Conditional EVT": "18 (0.62) / 21 (0.26)",
+     "Conditional normal": "41 (0.00) / 41 (0.00)",
+     "Conditional t": "18 (0.62) / 21 (0.26)",
+     "Unconditional EVT": "21 (0.26) / 21 (0.26)"
+    }
+   ]
+  },
+  "table4_replication": {
+   "columns": [
+    "Series",
+    "q",
+    "GPD p (mine)",
+    "GPD p (paper)",
+    "Normal p (mine)"
+   ],
+   "rows": [
+    {
+     "Series": "S&P 500",
+     "q": "0.95",
+     "GPD p (mine)": "0.06",
+     "Normal p (mine)": "0.000",
+     "GPD p (paper)": "0.06"
+    },
+    {
+     "Series": "S&P 500",
+     "q": "0.99",
+     "GPD p (mine)": "0.01",
+     "Normal p (mine)": "0.000",
+     "GPD p (paper)": "0.01"
+    },
+    {
+     "Series": "S&P 500",
+     "q": "0.995",
+     "GPD p (mine)": "0.01",
+     "Normal p (mine)": "0.000",
+     "GPD p (paper)": "0.01"
+    },
+    {
+     "Series": "$/\u00a3",
+     "q": "0.95",
+     "GPD p (mine)": "0.34",
+     "Normal p (mine)": "0.000",
+     "GPD p (paper)": "0.28"
+    },
+    {
+     "Series": "$/\u00a3",
+     "q": "0.99",
+     "GPD p (mine)": "0.25",
+     "Normal p (mine)": "0.000",
+     "GPD p (paper)": "0.26"
+    },
+    {
+     "Series": "$/\u00a3",
+     "q": "0.995",
+     "GPD p (mine)": "0.15",
+     "Normal p (mine)": "0.000",
+     "GPD p (paper)": "0.62"
+    }
+   ]
+  },
+  "table5_replication": {
+   "columns": [
+    "Series",
+    "Horizon",
+    "q",
+    "Expected",
+    "Monte Carlo (mine)",
+    "Monte Carlo (paper)",
+    "Square root of time (mine)",
+    "Square root of time (paper)"
+   ],
+   "rows": [
+    {
+     "Series": "S&P 500",
+     "Horizon": "5 days",
+     "q": "0.95",
+     "Expected": "371",
+     "Monte Carlo (mine)": 390,
+     "Square root of time (mine)": 581,
+     "Monte Carlo (paper)": 380,
+     "Square root of time (paper)": 581
+    },
+    {
+     "Series": "S&P 500",
+     "Horizon": "5 days",
+     "q": "0.99",
+     "Expected": "74",
+     "Monte Carlo (mine)": 83,
+     "Square root of time (mine)": 168,
+     "Monte Carlo (paper)": 81,
+     "Square root of time (paper)": 176
+    },
+    {
+     "Series": "S&P 500",
+     "Horizon": "10 days",
+     "q": "0.95",
+     "Expected": "371",
+     "Monte Carlo (mine)": 411,
+     "Square root of time (mine)": 627,
+     "Monte Carlo (paper)": 403,
+     "Square root of time (paper)": 623
+    },
+    {
+     "Series": "S&P 500",
+     "Horizon": "10 days",
+     "q": "0.99",
+     "Expected": "74",
+     "Monte Carlo (mine)": 90,
+     "Square root of time (mine)": 197,
+     "Monte Carlo (paper)": 85,
+     "Square root of time (paper)": 206
+    },
+    {
+     "Series": "$/\u00a3",
+     "Horizon": "5 days",
+     "q": "0.95",
+     "Expected": "164",
+     "Monte Carlo (mine)": 175,
+     "Square root of time (mine)": 189,
+     "Monte Carlo (paper)": 185,
+     "Square root of time (paper)": 199
+    },
+    {
+     "Series": "$/\u00a3",
+     "Horizon": "5 days",
+     "q": "0.99",
+     "Expected": "33",
+     "Monte Carlo (mine)": 49,
+     "Square root of time (mine)": 44,
+     "Monte Carlo (paper)": 44,
+     "Square root of time (paper)": 42
+    },
+    {
+     "Series": "$/\u00a3",
+     "Horizon": "10 days",
+     "q": "0.95",
+     "Expected": "164",
+     "Monte Carlo (mine)": 175,
+     "Square root of time (mine)": 193,
+     "Monte Carlo (paper)": 170,
+     "Square root of time (paper)": 196
+    },
+    {
+     "Series": "$/\u00a3",
+     "Horizon": "10 days",
+     "q": "0.99",
+     "Expected": "33",
+     "Monte Carlo (mine)": 41,
+     "Square root of time (mine)": 39,
+     "Monte Carlo (paper)": 46,
+     "Square root of time (paper)": 42
+    }
+   ]
+  },
+  "table2_extension": {
+   "columns": [
+    "Series",
+    "q",
+    "Expected",
+    "Conditional EVT",
+    "Conditional normal",
+    "Conditional t",
+    "Unconditional EVT"
+   ],
+   "rows": [
+    {
+     "Series": "S&P 500",
+     "q": "0.95",
+     "Expected": "418",
+     "Conditional EVT": "432 (0.50)",
+     "Conditional normal": "443 (0.22)",
+     "Conditional t": "469 (0.01)",
+     "Unconditional EVT": "464 (0.02)"
+    },
+    {
+     "Series": "S&P 500",
+     "q": "0.99",
+     "Expected": "84",
+     "Conditional EVT": "98 (0.12)",
+     "Conditional normal": "180 (0.00)",
+     "Conditional t": "123 (0.00)",
+     "Unconditional EVT": "113 (0.00)"
+    },
+    {
+     "Series": "S&P 500",
+     "q": "0.995",
+     "Expected": "42",
+     "Conditional EVT": "55 (0.05)",
+     "Conditional normal": "115 (0.00)",
+     "Conditional t": "66 (0.00)",
+     "Unconditional EVT": "73 (0.00)"
+    },
+    {
+     "Series": "$/\u00a3",
+     "q": "0.95",
+     "Expected": "396",
+     "Conditional EVT": "411 (0.42)",
+     "Conditional normal": "413 (0.37)",
+     "Conditional t": "443 (0.02)",
+     "Unconditional EVT": "398 (0.90)"
+    },
+    {
+     "Series": "$/\u00a3",
+     "q": "0.99",
+     "Expected": "79",
+     "Conditional EVT": "88 (0.31)",
+     "Conditional normal": "128 (0.00)",
+     "Conditional t": "94 (0.10)",
+     "Unconditional EVT": "85 (0.50)"
+    },
+    {
+     "Series": "$/\u00a3",
+     "q": "0.995",
+     "Expected": "40",
+     "Conditional EVT": "44 (0.47)",
+     "Conditional normal": "89 (0.00)",
+     "Conditional t": "43 (0.58)",
+     "Unconditional EVT": "39 (1.00)"
+    }
+   ]
+  },
+  "table4_extension": {
+   "columns": [
+    "Series",
+    "q",
+    "GPD p (mine)",
+    "Normal p (mine)"
+   ],
+   "rows": [
+    {
+     "Series": "S&P 500",
+     "q": "0.95",
+     "GPD p (mine)": "0.10",
+     "Normal p (mine)": "0.000"
+    },
+    {
+     "Series": "S&P 500",
+     "q": "0.99",
+     "GPD p (mine)": "0.09",
+     "Normal p (mine)": "0.000"
+    },
+    {
+     "Series": "S&P 500",
+     "q": "0.995",
+     "GPD p (mine)": "0.14",
+     "Normal p (mine)": "0.000"
+    },
+    {
+     "Series": "$/\u00a3",
+     "q": "0.95",
+     "GPD p (mine)": "0.46",
+     "Normal p (mine)": "0.000"
+    },
+    {
+     "Series": "$/\u00a3",
+     "q": "0.99",
+     "GPD p (mine)": "0.09",
+     "Normal p (mine)": "0.000"
+    },
+    {
+     "Series": "$/\u00a3",
+     "q": "0.995",
+     "GPD p (mine)": "0.04",
+     "Normal p (mine)": "0.000"
+    }
+   ]
+  },
+  "table5_extension": {
+   "columns": [
+    "Series",
+    "Horizon",
+    "q",
+    "Expected",
+    "Monte Carlo (mine)",
+    "Square root of time (mine)"
+   ],
+   "rows": [
+    {
+     "Series": "S&P 500",
+     "Horizon": "5 days",
+     "q": "0.95",
+     "Expected": "418",
+     "Monte Carlo (mine)": 473,
+     "Square root of time (mine)": 401
+    },
+    {
+     "Series": "S&P 500",
+     "Horizon": "5 days",
+     "q": "0.99",
+     "Expected": "84",
+     "Monte Carlo (mine)": 106,
+     "Square root of time (mine)": 85
+    },
+    {
+     "Series": "S&P 500",
+     "Horizon": "10 days",
+     "q": "0.95",
+     "Expected": "418",
+     "Monte Carlo (mine)": 444,
+     "Square root of time (mine)": 363
+    },
+    {
+     "Series": "S&P 500",
+     "Horizon": "10 days",
+     "q": "0.99",
+     "Expected": "84",
+     "Monte Carlo (mine)": 117,
+     "Square root of time (mine)": 79
+    },
+    {
+     "Series": "$/\u00a3",
+     "Horizon": "5 days",
+     "q": "0.95",
+     "Expected": "395",
+     "Monte Carlo (mine)": 429,
+     "Square root of time (mine)": 416
+    },
+    {
+     "Series": "$/\u00a3",
+     "Horizon": "5 days",
+     "q": "0.99",
+     "Expected": "79",
+     "Monte Carlo (mine)": 99,
+     "Square root of time (mine)": 81
+    },
+    {
+     "Series": "$/\u00a3",
+     "Horizon": "10 days",
+     "q": "0.95",
+     "Expected": "395",
+     "Monte Carlo (mine)": 470,
+     "Square root of time (mine)": 462
+    },
+    {
+     "Series": "$/\u00a3",
+     "Horizon": "10 days",
+     "q": "0.99",
+     "Expected": "79",
+     "Monte Carlo (mine)": 123,
+     "Square root of time (mine)": 101
+    }
+   ]
+  },
+  "independence": {
+   "columns": [
+    "Period",
+    "Series",
+    "Conditional EVT",
+    "Conditional normal",
+    "Conditional t",
+    "Unconditional EVT"
+   ],
+   "rows": [
+    {
+     "Period": "Paper's period",
+     "Series": "S&P 500",
+     "Conditional EVT": "1 (p 0.732)",
+     "Conditional normal": "1 (p 0.838)",
+     "Conditional t": "1 (p 0.769)",
+     "Unconditional EVT": "10 (p 0.000)"
+    },
+    {
+     "Period": "Paper's period",
+     "Series": "$/\u00a3",
+     "Conditional EVT": "0 (p 0.371)",
+     "Conditional normal": "0 (p 0.122)",
+     "Conditional t": "0 (p 0.345)",
+     "Unconditional EVT": "3 (p 0.007)"
+    },
+    {
+     "Period": "1993/96 to 2026",
+     "Series": "S&P 500",
+     "Conditional EVT": "4 (p 0.035)",
+     "Conditional normal": "9 (p 0.022)",
+     "Conditional t": "5 (p 0.047)",
+     "Unconditional EVT": "9 (p 0.000)"
+    },
+    {
+     "Period": "1993/96 to 2026",
+     "Series": "$/\u00a3",
+     "Conditional EVT": "1 (p 0.983)",
+     "Conditional normal": "1 (p 0.401)",
+     "Conditional t": "2 (p 0.446)",
+     "Unconditional EVT": "7 (p 0.000)"
+    }
+   ]
+  },
+  "claims": {
+   "columns": [
+    "Claim",
+    "Paper's period",
+    "1993/96 to 2026"
+   ],
+   "rows": [
+    {
+     "Claim": "Conditional EVT is not rejected in any Table 2 cell",
+     "Paper's period": "holds",
+     "1993/96 to 2026": "holds"
+    },
+    {
+     "Claim": "Conditional normal is rejected at 0.99 and 0.995 on both series",
+     "Paper's period": "holds",
+     "1993/96 to 2026": "holds"
+    },
+    {
+     "Claim": "Normal expected shortfall residuals are rejected with p < 0.01 in every cell",
+     "Paper's period": "holds",
+     "1993/96 to 2026": "holds"
+    },
+    {
+     "Claim": "GPD expected shortfall residuals have a higher p-value than normal ones in every cell",
+     "Paper's period": "holds",
+     "1993/96 to 2026": "holds"
+    },
+    {
+     "Claim": "Monte Carlo h-day VaR is closer to the expected count than square-root-of-time in most cells",
+     "Paper's period": "holds",
+     "1993/96 to 2026": "fails"
+    }
+   ]
+  }
+ },
+ "october_crash": {
+  "loss": 22.8997,
+  "cevt_var99": 4.35068,
+  "cevt_var99_next": 26.1025,
+  "uevt_var99": 2.33217
+ },
+ "prose": {
+  "n_sp": 8427,
+  "n_gbp": 4282,
+  "test_sp": 7427,
+  "test_gbp": 3282,
+  "paper_test_sp": 7414,
+  "paper_test_gbp": 3274,
+  "ext_test_sp": 8369,
+  "ext_test_gbp": 7913,
+  "ext_first_sp": "1993-07-01",
+  "ext_first_gbp": "1996-06-03",
+  "ext_last": "2026-09-30",
+  "t1_ok": 5,
+  "t1_checks": 6,
+  "t1_thr_gap_pct": -10.796597771796323,
+  "t1_xi_gap_se": -0.2122398135689522,
+  "t1_beta_gap_se": 0.4446991301892168,
+  "t1_sens_xi_lo": 0.19810674274458784,
+  "t1_sens_xi_hi": 0.22103551953965722,
+  "t1_sens_thr_lo": 1.0769776458014633,
+  "t1_sens_thr_hi": 1.087681996405006,
+  "t1_sens_offsets": "-10 to +10",
+  "ph_loss_u": 1.2077945666057268,
+  "ph_loss_xi": 0.23002866695392504,
+  "ph_loss_beta": 0.5728437707490264,
+  "ph_gain_u": 1.0642941498055045,
+  "ph_gain_xi": -0.13989890483242182,
+  "ph_gain_beta": 0.6402402411135499,
+  "t3_our_99": 1.4185603758337086,
+  "t3_paper_99": 1.42,
+  "t2_same": 23,
+  "t2_cells": 24,
+  "t2_1sd": 19,
+  "t2_2sd": 24,
+  "t2_mismatch": "S&P 500, q = 0.995, unconditional evt: 49 (0.06) against 50 (0.04)",
+  "t2_worst_gap_sd": 1.9508159552952267,
+  "t2_worst_cell": "S&P 500, q = 0.95, conditional normal",
+  "t2_worst_ours": 348,
+  "t2_worst_paper": 384,
+  "rep_cnorm_rejected": 4,
+  "rep_uevt_rejected": 0,
+  "rep_cevt_rejected": 0,
+  "rep_ct_rejected": 0,
+  "ext_cnorm_rejected": 4,
+  "ext_uevt_rejected": 3,
+  "ext_cevt_rejected": 0,
+  "ext_ct_rejected": 4,
+  "ext_cevt_min_p": 0.05195227466952766,
+  "t4_same": 6,
+  "t4_cells": 6,
+  "t4_normal_max_p_rep": 0.0001,
+  "t4_normal_max_p_ext": 0.0,
+  "t4_gpd_min_p_ext": 0.0394,
+  "t4_gpd_rejected_ext": 1,
+  "t4_gpd_rejected_rep": 2,
+  "t5_same_winner": 8,
+  "t5_cells": 8,
+  "t5_rep_mc_closer": 6,
+  "t5_ext_mc_closer": 1,
+  "t5_ext_sqrt_closer": 7,
+  "claims_rep": 5,
+  "claims_ext": 4,
+  "claims_n": 5,
+  "ind_rep_uevt_p_sp": 3.2193461553659454e-08,
+  "ind_rep_cevt_p_sp": 0.7316858952256108,
+  "ind_ext_cevt_p_sp": 0.034813138669268176,
+  "ind_ext_cevt_p_gbp": 0.9827446781970188,
+  "ind_ext_uevt_p_sp": 2.1776147288120288e-05,
+  "ind_ext_cevt_b2b_sp": 4,
+  "sim_gpd_k": 90,
+  "sim_hill_k": 40,
+  "sim_truth": 3.746947387979196,
+  "sim_hs_over_gpd": 1.4197212094906368,
+  "sim_hill_blowup": 9.233858112278567,
+  "sim_gpd_robust_pct": 4.187444759052106
+ }
+}

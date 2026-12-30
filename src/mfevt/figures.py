@@ -57,7 +57,10 @@ def tails(t1_window: pd.Series, k: int):
     ax.plot(grid, student_t.sf(grid / np.sqrt((nu - 2) / nu), nu), color=vs.SERIES[2], ls=":",
             label=f"t with {nu:.1f} df, variance 1")
     ax.set_yscale("log")
+    ax.set_ylim(1e-5, 0.3)
     ax.set_xlabel("standardized residual (loss side)")
+    ax.text(0.98, 0.02, "the normal curve keeps falling below the visible range", transform=ax.transAxes,
+            ha="right", va="bottom", fontsize=8, color=vs.INK_2)
     ax.set_ylabel("P(Z > z)")
     ax.set_title("Loss tail of the residuals, Table 1 window")
     ax.legend()
@@ -76,8 +79,9 @@ def simulation(sim: pd.DataFrame):
     for a, col in zip(ax, ("bias", "mse")):
         a.axhline(hs[col], color=vs.NEUTRAL, ls=":", label="historical simulation")
         a.set_xlabel("k (number of tail points)")
+    ax[1].set_yscale("log")
     ax[0].set_title("Bias of the 0.99 quantile estimate")
-    ax[1].set_title("Mean squared error")
+    ax[1].set_title("Mean squared error (log scale)")
     ax[1].legend()
     _save(fig, "fig5_threshold_simulation.png")
 
@@ -124,30 +128,34 @@ def extension_rates(bts: dict, q: float = 0.99):
             hit = (bt.loss > bt[f"var_{m}_{q}"]).astype(float)
             a.plot(hit.rolling(500).mean() * 100, color=COLOR[m], lw=1.1, label=LABEL[m])
         a.axhline(100 * (1 - q), color=vs.INK_2, ls=":", lw=1)
-        a.set_title(f"{label}: 99% VaR violation rate, rolling 500 days")
-        a.set_ylabel("%")
+        a.set_title(label)
+        a.set_ylabel("violations, % of days")
     ax[0].legend()
+    fig.suptitle("99% VaR violation rate over the last 500 days, out of sample (dotted line = 1%)", fontsize=10.5)
     _save(fig, "fig_extension_rates.png")
 
 
-def multiday(t5: dict, series: dict):
-    """Table 5 as a picture: observed / expected violations for Monte Carlo and square-root-of-time."""
+def multiday(t5_by_period: dict, series: dict):
+    """Table 5 as a picture: observed / expected violations for Monte Carlo and square-root-of-time, one panel per
+    period (the paper's years and the years after it)."""
     vs.apply()
-    rows = []
-    for s, lab in series.items():
-        for h, cell in t5[s].items():
-            for qk, c in cell.items():
-                if qk == "n_test":
-                    continue
-                rows.append((f"{lab}\n{h[1:]}d, {qk}", c["cevt"] / c["expected"], c["sqrt"] / c["expected"]))
-    fig, ax = plt.subplots(figsize=(10, 3.8))
-    xs = np.arange(len(rows))
-    ax.bar(xs - 0.2, [r[1] for r in rows], 0.38, color=vs.SERIES[0], label="Monte Carlo (conditional EVT)")
-    ax.bar(xs + 0.2, [r[2] for r in rows], 0.38, color=vs.SERIES[1], label="square-root-of-time")
-    ax.axhline(1, color=vs.INK_2, ls=":", lw=1)
-    ax.set_xticks(xs)
-    ax.set_xticklabels([r[0] for r in rows], fontsize=7.5)
-    ax.set_ylabel("observed / expected violations")
-    ax.set_title("Multi-day VaR, 1960-1993 and 1980-1996: 1 means the forecast is right on average")
-    ax.legend()
+    fig, axes = plt.subplots(1, len(t5_by_period), figsize=(13, 4.0), sharey=True)
+    for ax, (period, t5) in zip(np.atleast_1d(axes), t5_by_period.items()):
+        rows = []
+        for s, lab in series.items():
+            for h, cell in t5[s].items():
+                for qk, c in cell.items():
+                    if qk == "n_test":
+                        continue
+                    rows.append((f"{lab}\n{h[1:]}d {float(qk):.1%}".replace(".0%", "%"), c["cevt"] / c["expected"], c["sqrt"] / c["expected"]))
+        xs = np.arange(len(rows))
+        ax.bar(xs - 0.2, [r[1] for r in rows], 0.38, color=vs.SERIES[0], label="Monte Carlo (conditional EVT)")
+        ax.bar(xs + 0.2, [r[2] for r in rows], 0.38, color=vs.SERIES[1], label="square-root-of-time")
+        ax.axhline(1, color=vs.INK_2, ls=":", lw=1)
+        ax.set_xticks(xs)
+        ax.set_xticklabels([r[0] for r in rows], fontsize=7.5)
+        ax.set_title(period)
+    np.atleast_1d(axes)[0].set_ylabel("observed / expected violations")
+    np.atleast_1d(axes)[-1].legend(loc="upper left")
+    fig.suptitle("Multi-day VaR: a ratio of 1 means the forecast is right on average", fontsize=10.5)
     _save(fig, "fig_table5_multiday.png")

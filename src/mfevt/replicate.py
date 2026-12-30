@@ -28,9 +28,9 @@ def table1(x: pd.Series, cfg: dict, tg: dict) -> dict:
     k = cfg["method"]["k"]
     tol = cfg["tolerance"]
 
-    def fit_window(offset):
+    def fit_window(offset, constant=False):
         w = table1_window(x, cfg, offset)
-        g = garch.fit(w.to_numpy(), "normal")
+        g = garch.fit(w.to_numpy(), "normal", constant=constant)
         out = {"start": str(w.index[0].date()), "end": str(w.index[-1].date()),
                "garch": {"phi": g.phi, "a0": g.a0, "a1": g.a1, "b": g.b, "persistence": g.a1 + g.b,
                          "peak_sigma": float(np.nanmax(g.sigma_path))}}
@@ -61,6 +61,9 @@ def table1(x: pd.Series, cfg: dict, tg: dict) -> dict:
         sens.append({"offset": off, "xi_losses": o["losses"]["xi"], "beta_losses": o["losses"]["beta"],
                      "threshold_losses": o["losses"]["threshold"], "xi_gains": o["gains"]["xi"]})
     main["sensitivity"] = sens
+    # Post-hoc check, added after seeing the threshold gap: the same fit with an intercept in the mean equation
+    ph, _ = fit_window(0, constant=True)
+    main["post_hoc_constant"] = {side: {kk: ph[side][kk] for kk in ("threshold", "xi", "beta")} for side in ("losses", "gains")}
     main["sens_xi_losses_range"] = [min(s["xi_losses"] for s in sens), max(s["xi_losses"] for s in sens)]
     return main
 
