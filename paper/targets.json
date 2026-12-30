@@ -1,25 +1,60 @@
 {
   "source": "McNeil & Frey, Estimation of tail-related risk measures for heteroscedastic financial time series: an extreme value approach. Working paper version dated June 19, 1999 (published J. Empirical Finance 7 (2000) 271-300). Page numbers refer to that version.",
   "setup": {
-    "window_n": 1000, "k": 100, "quantiles": [0.95, 0.99, 0.995],
+    "window_n": 1000,
+    "k": 100,
+    "quantiles": [
+      0.95,
+      0.99,
+      0.995
+    ],
     "where": "Section 2.2 p.8 (n = 1000, k = 100); Section 3 p.11-12 (backtest uses n = 1000, k = 100 every day)"
   },
   "table1": {
     "where": "Table 1, p.9: S&P 500 test window around the 1987 crash, k = 100, residual tails",
-    "losses": {"threshold": 1.215, "xi": 0.224, "xi_se": 0.122, "beta": 0.568, "beta_se": 0.089},
-    "gains": {"threshold": 1.120, "xi": -0.096, "xi_se": 0.090, "beta": 0.589, "beta_se": 0.079},
+    "losses": {
+      "threshold": 1.215,
+      "xi": 0.224,
+      "xi_se": 0.122,
+      "beta": 0.568,
+      "beta_se": 0.089
+    },
+    "gains": {
+      "threshold": 1.12,
+      "xi": -0.096,
+      "xi_se": 0.09,
+      "beta": 0.589,
+      "beta_se": 0.079
+    },
     "window_position_of_crash_from_figure1": 563,
     "window_note": "Figure 1, p.21: the window's dates are not given; the 19 Oct 1987 spike is at index 563 of 1000 (measured from the figure's pixel positions)."
   },
   "table3": {
     "where": "Table 3, p.15: expected shortfall to quantile ratio E[Z|Z>z_q]/z_q, GPD with u = 1.215, xi = 0.224, beta = 0.568 and standard normal",
-    "q": [0.95, 0.99, 0.995],
-    "gpd": [1.52, 1.42, 1.39], "gpd_limit": 1.29,
-    "normal": [1.25, 1.15, 1.12], "normal_limit": 1.00
+    "q": [
+      0.95,
+      0.99,
+      0.995
+    ],
+    "gpd": [
+      1.52,
+      1.42,
+      1.39
+    ],
+    "gpd_limit": 1.29,
+    "normal": [
+      1.25,
+      1.15,
+      1.12
+    ],
+    "normal_limit": 1.0
   },
   "simulation_2_3": {
     "where": "Section 2.3 p.10-11 and Figure 5 p.25: t(4), n = 1000, 1000 samples, 0.99 quantile",
-    "n": 1000, "n_samples": 1000, "df": 4, "q": 0.99,
+    "n": 1000,
+    "n_samples": 1000,
+    "df": 4,
+    "q": 0.99,
     "claims": {
       "gpd_mse_minimum_near_k": 100,
       "gpd_robust_for_k_above": 50,
@@ -31,19 +66,137 @@
     "where": "Table 2, p.12: violations (two-sided binomial p-value) of 1-day VaR forecasts. Only the two series with free data for the paper's dates are transcribed.",
     "series": {
       "sp500": {
-        "label": "S&P 500", "period": ["1960-01-01", "1993-06-30"], "n_test": 7414,
+        "label": "S&P 500",
+        "period": [
+          "1960-01-01",
+          "1993-06-30"
+        ],
+        "n_test": 7414,
         "cells": {
-          "0.95": {"expected": 371, "cevt": [366, 0.81], "cnorm": [384, 0.49], "ct": [404, 0.08], "uevt": [402, 0.10]},
-          "0.99": {"expected": 74, "cevt": [73, 0.91], "cnorm": [104, 0.00], "ct": [78, 0.68], "uevt": [86, 0.18]},
-          "0.995": {"expected": 37, "cevt": [43, 0.36], "cnorm": [63, 0.00], "ct": [45, 0.22], "uevt": [50, 0.04]}
+          "0.95": {
+            "expected": 371,
+            "cevt": [
+              366,
+              0.81
+            ],
+            "cnorm": [
+              384,
+              0.49
+            ],
+            "ct": [
+              404,
+              0.08
+            ],
+            "uevt": [
+              402,
+              0.1
+            ]
+          },
+          "0.99": {
+            "expected": 74,
+            "cevt": [
+              73,
+              0.91
+            ],
+            "cnorm": [
+              104,
+              0.0
+            ],
+            "ct": [
+              78,
+              0.68
+            ],
+            "uevt": [
+              86,
+              0.18
+            ]
+          },
+          "0.995": {
+            "expected": 37,
+            "cevt": [
+              43,
+              0.36
+            ],
+            "cnorm": [
+              63,
+              0.0
+            ],
+            "ct": [
+              45,
+              0.22
+            ],
+            "uevt": [
+              50,
+              0.04
+            ]
+          }
         }
       },
       "gbp": {
-        "label": "$/£", "period": ["1980-01-01", "1996-05-31"], "n_test": 3274,
+        "label": "$/£",
+        "period": [
+          "1980-01-01",
+          "1996-05-31"
+        ],
+        "n_test": 3274,
         "cells": {
-          "0.95": {"expected": 164, "cevt": [151, 0.32], "cnorm": [169, 0.69], "ct": [186, 0.08], "uevt": [156, 0.55]},
-          "0.99": {"expected": 33, "cevt": [35, 0.72], "cnorm": [56, 0.00], "ct": [40, 0.22], "uevt": [35, 0.72]},
-          "0.995": {"expected": 16, "cevt": [21, 0.26], "cnorm": [41, 0.00], "ct": [21, 0.26], "uevt": [21, 0.26]}
+          "0.95": {
+            "expected": 164,
+            "cevt": [
+              151,
+              0.32
+            ],
+            "cnorm": [
+              169,
+              0.69
+            ],
+            "ct": [
+              186,
+              0.08
+            ],
+            "uevt": [
+              156,
+              0.55
+            ]
+          },
+          "0.99": {
+            "expected": 33,
+            "cevt": [
+              35,
+              0.72
+            ],
+            "cnorm": [
+              56,
+              0.0
+            ],
+            "ct": [
+              40,
+              0.22
+            ],
+            "uevt": [
+              35,
+              0.72
+            ]
+          },
+          "0.995": {
+            "expected": 16,
+            "cevt": [
+              21,
+              0.26
+            ],
+            "cnorm": [
+              41,
+              0.0
+            ],
+            "ct": [
+              21,
+              0.26
+            ],
+            "uevt": [
+              21,
+              0.26
+            ]
+          }
         }
       }
     },
@@ -51,20 +204,85 @@
   },
   "table4": {
     "where": "Table 4, p.16: p-values of the one-sided bootstrap test that GPD exceedance residuals have mean zero",
-    "sp500": {"0.95": 0.06, "0.99": 0.01, "0.995": 0.01},
-    "gbp": {"0.95": 0.28, "0.99": 0.26, "0.995": 0.62},
+    "sp500": {
+      "0.95": 0.06,
+      "0.99": 0.01,
+      "0.995": 0.01
+    },
+    "gbp": {
+      "0.95": 0.28,
+      "0.99": 0.26,
+      "0.995": 0.62
+    },
     "normal_claim": "Residuals under conditional normality always fail with p-values much less than 0.01 (p.16)."
   },
   "table5": {
     "where": "Table 5, p.17: violations of h-day VaR, conditional EVT by Monte Carlo (1000 paths, second GPD at the 101st order statistic) vs square-root-of-time scaling of the 1-day conditional EVT VaR",
     "h5": {
-      "sp500": {"n_test": 7409, "0.95": {"expected": 371, "cevt": 380, "sqrt": 581}, "0.99": {"expected": 74, "cevt": 81, "sqrt": 176}},
-      "gbp": {"n_test": 3270, "0.95": {"expected": 164, "cevt": 185, "sqrt": 199}, "0.99": {"expected": 33, "cevt": 44, "sqrt": 42}}
+      "sp500": {
+        "n_test": 7409,
+        "0.95": {
+          "expected": 371,
+          "cevt": 380,
+          "sqrt": 581
+        },
+        "0.99": {
+          "expected": 74,
+          "cevt": 81,
+          "sqrt": 176
+        }
+      },
+      "gbp": {
+        "n_test": 3270,
+        "0.95": {
+          "expected": 164,
+          "cevt": 185,
+          "sqrt": 199
+        },
+        "0.99": {
+          "expected": 33,
+          "cevt": 44,
+          "sqrt": 42
+        }
+      }
     },
     "h10": {
-      "sp500": {"n_test": 7405, "0.95": {"expected": 370, "cevt": 403, "sqrt": 623}, "0.99": {"expected": 74, "cevt": 85, "sqrt": 206}},
-      "gbp": {"n_test": 3265, "0.95": {"expected": 163, "cevt": 170, "sqrt": 196}, "0.99": {"expected": 33, "cevt": 46, "sqrt": 42}}
+      "sp500": {
+        "n_test": 7405,
+        "0.95": {
+          "expected": 370,
+          "cevt": 403,
+          "sqrt": 623
+        },
+        "0.99": {
+          "expected": 74,
+          "cevt": 85,
+          "sqrt": 206
+        }
+      },
+      "gbp": {
+        "n_test": 3265,
+        "0.95": {
+          "expected": 163,
+          "cevt": 170,
+          "sqrt": 196
+        },
+        "0.99": {
+          "expected": 33,
+          "cevt": 46,
+          "sqrt": 42
+        }
+      }
     },
     "claim_text": "In 16 out of 20 backtests the Monte Carlo method is closer to the expected number of violations (p.18, all five series)."
+  },
+  "headline": {
+    "where": "p.13 (Table 2 discussion, all five series) and p.18 (Table 5 discussion)",
+    "cnorm_failures_all_series": 11,
+    "uevt_failures_all_series": 3,
+    "cevt_failures_all_series": 0,
+    "table5_mc_closer": 16,
+    "table5_cells": 20,
+    "n_series": 5
   }
 }

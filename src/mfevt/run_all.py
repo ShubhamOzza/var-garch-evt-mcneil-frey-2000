@@ -173,7 +173,8 @@ def main(refit: bool = False) -> dict:
     xe = {s: data.extension_losses(s, cfg) for s in R.SERIES}
     res["data"] = {s: {"n_losses": len(x[s]), "first": str(x[s].index[0].date()), "last": str(x[s].index[-1].date()),
                        "worst_loss": float(x[s].max()), "worst_date": str(x[s].idxmax().date()),
-                       "excess_kurtosis": float(x[s].kurt()), "skew": float(x[s].skew())} for s in R.SERIES}
+                       "excess_kurtosis": float(x[s].kurt()), "skew": float(x[s].skew()),
+                       "excess_kurtosis_ex_worst": float(x[s].drop(x[s].idxmax()).kurt())} for s in R.SERIES}
 
     res["table1"] = R.table1(x["sp500"], cfg, tg)
     res["table3"] = R.table3(res["table1"], cfg, tg)

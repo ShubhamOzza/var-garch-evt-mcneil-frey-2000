@@ -48,3 +48,11 @@ A note on warm starts: `arch` ignores the previous day's parameters when they si
 The October notebook, its daily CSVs and its four figures are now superseded: the package recomputes all of them, so they moved to a local archive folder outside the repo.
 
 Code: src/mfevt/run_all.py (prose values for the documents), garch.py (optional intercept for the post-hoc check), replicate.py, figures.py.
+
+## 5. The write-up
+
+I wrote the notebook in the paper's order: the paper in one page, the data, the design table, one section per table with a note before each step and a reading after it, my independence check, the extension, then the re-evaluation and a wrap up that answers the title question. Fast steps run live (the Table 1 fit, Table 3's arithmetic, the violation recount, which the notebook checks against results.json). The slow ones read the saved forecasts. Every number in the text, the README and the project page is a token filled from results.json, targets.json or config.yaml; the paper's pooled headline counts went into targets.json for that reason.
+
+While writing I checked each sentence against the results and fixed three that said more than the numbers did: a kurtosis claim that now has its own value, a p-value of 0.052 that rounded to "0.05" and read as a rejection, and a line about the t model that understated how badly it does after 1993. Then I ran the humanizer pass and the linter on every prose file.
+
+Code: tools/make_notebook.py, README.template.md, docs/index.template.html, MODEL_CARD.md.

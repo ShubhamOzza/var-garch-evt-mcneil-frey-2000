@@ -7,7 +7,8 @@
    "worst_loss": 22.89972860334535,
    "worst_date": "1987-10-19",
    "excess_kurtosis": 59.67614391524935,
-   "skew": 2.1707709743168238
+   "skew": 2.1707709743168238,
+   "excess_kurtosis_ex_worst": 6.596395786890474
   },
   "gbp": {
    "n_losses": 4282,
@@ -16,7 +17,8 @@
    "worst_loss": 3.8427377133885443,
    "worst_date": "1981-06-04",
    "excess_kurtosis": 2.9750728102657744,
-   "skew": 0.04571167113646571
+   "skew": 0.04571167113646571,
+   "excess_kurtosis_ex_worst": 2.81848838180411
   }
  },
  "table1": {
